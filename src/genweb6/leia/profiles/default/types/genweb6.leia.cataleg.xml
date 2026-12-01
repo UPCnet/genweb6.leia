@@ -19,6 +19,7 @@
 
   <property name="behaviors">
     <element value="plone.basic" />
+    <element value="plone.richtext" />
     <element value="plone.publication" />
     <element value="plone.ownership" />
     <element value="plone.namefromtitle" />

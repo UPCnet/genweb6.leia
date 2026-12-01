@@ -48,6 +48,9 @@ msgstr "Estat"
 msgid "Desenvolupament"
 msgstr "Desenvolupament"
 
+msgid "Producció"
+msgstr "Producció"
+
 msgid "Descripció"
 msgstr "Descripció"
 
@@ -98,3 +101,84 @@ msgstr "Avaluació de riscos"
 
 msgid "Data d'alta / Estat"
 msgstr "Data d'alta / Estat"
+
+msgid "Data última actualització:"
+msgstr "Data última actualització:"
+
+msgid "Catàleg de casos d'ús"
+msgstr "Catàleg de casos d'ús"
+
+#. Default: "Mostrant els ${total} casos d'ús d'intel·ligència artificial registrats actualment a la universitat."
+msgid "leia_cataleg_count_all"
+msgstr "Mostrant els ${total} casos d'ús d'intel·ligència artificial registrats actualment a la universitat."
+
+#. Default: "Mostrant ${count} de ${total} casos d'ús."
+msgid "leia_cataleg_count_filtered"
+msgstr "Mostrant ${count} de ${total} casos d'ús."
+
+msgid "Cercar cas d'ús"
+msgstr "Cercar cas d'ús"
+
+msgid "Cercar cas d'ús..."
+msgstr "Cercar cas d'ús..."
+
+msgid "Filtrar per tipus"
+msgstr "Filtrar per tipus"
+
+msgid "Risc: ${risc}"
+msgstr "Risc: ${risc}"
+
+msgid "Unitat responsable"
+msgstr "Unitat responsable"
+
+msgid "Veure fitxa"
+msgstr "Veure fitxa"
+
+msgid "No s'ha trobat cap cas d'ús amb aquests criteris."
+msgstr "No s'ha trobat cap cas d'ús amb aquests criteris."
+
+msgid "Paginació"
+msgstr "Paginació"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Següent"
+msgstr "Següent"
+
+#. Default: "Pàgina ${page}"
+msgid "leia_cataleg_page"
+msgstr "Pàgina ${page}"
+
+msgid "Per determinar"
+msgstr "Per determinar"
+
+msgid "Mínim"
+msgstr "Mínim"
+
+msgid "Limitat"
+msgstr "Limitat"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Inacceptable"
+msgstr "Inacceptable"
+
+msgid "Algorisme"
+msgstr "Algorisme"
+
+msgid "IA generativa"
+msgstr "IA generativa"
+
+msgid "Analítica predictiva"
+msgstr "Analítica predictiva"
+
+msgid "Visió artificial"
+msgstr "Visió artificial"
+
+msgid "Veu i llenguatge"
+msgstr "Veu i llenguatge"
+
+msgid "Automatització"
+msgstr "Automatització"

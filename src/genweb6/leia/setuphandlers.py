@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 from Products.CMFPlone.interfaces import INonInstallable
+from plone import api
 from zope.interface import implementer
+
+NAV_TYPES = ('genweb6.leia.cataleg',)
 
 
 @implementer(INonInstallable)
@@ -24,4 +27,9 @@ def post_install(context):
 
 def uninstall(context):
     """Uninstall script"""
-    # Do something at the end of the uninstallation of this package.
+    # Treu només els nostres tipus de la navegació (la resta de la llista és
+    # d'altres paquets i no s'ha de tocar).
+    displayed = api.portal.get_registry_record('plone.displayed_types')
+    api.portal.set_registry_record(
+        'plone.displayed_types',
+        tuple(t for t in displayed if t not in NAV_TYPES))

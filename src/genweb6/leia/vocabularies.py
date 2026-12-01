@@ -10,10 +10,26 @@ from genweb6.leia import _
 # (token, títol). Per afegir valors nous, només cal ampliar aquestes llistes.
 ESTATS = [
     ('desenvolupament', _(u'Desenvolupament')),
+    ('produccio', _(u'Producció')),
 ]
 
 TIPUS = [
     ('xatbot', _(u'Xatbot')),
+    ('algorisme', _(u'Algorisme')),
+    ('ia_generativa', _(u'IA generativa')),
+    ('analitica_predictiva', _(u'Analítica predictiva')),
+    ('visio_artificial', _(u'Visió artificial')),
+    ('veu_llenguatge', _(u'Veu i llenguatge')),
+    ('automatitzacio', _(u'Automatització')),
+]
+
+# Nivells de risc del Reglament d'IA (RIA) + pendent de classificar
+NIVELLS_RISC = [
+    ('per_determinar', _(u'Per determinar')),
+    ('minim', _(u'Mínim')),
+    ('limitat', _(u'Limitat')),
+    ('alt', _(u'Alt')),
+    ('inacceptable', _(u'Inacceptable')),
 ]
 
 
@@ -42,3 +58,13 @@ class TipusVocabulary(object):
 
 
 TipusVocabularyFactory = TipusVocabulary()
+
+
+@implementer(IVocabularyFactory)
+class NivellsRiscVocabulary(object):
+
+    def __call__(self, context):
+        return _make_vocabulary(NIVELLS_RISC)
+
+
+NivellsRiscVocabularyFactory = NivellsRiscVocabulary()

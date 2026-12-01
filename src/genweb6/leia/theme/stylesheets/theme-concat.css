@@ -1,4 +1,4 @@
-/* line 13, ../scss/_leia.scss */
+/* line 31, ../scss/_leia.scss */
 .leia-back {
   display: inline-flex;
   align-items: center;
@@ -11,16 +11,21 @@
   color: #007bc1;
   text-decoration: none;
 }
-/* line 25, ../scss/_leia.scss */
+/* line 43, ../scss/_leia.scss */
 .leia-back .bi {
   font-size: 12px;
 }
-/* line 29, ../scss/_leia.scss */
+/* line 47, ../scss/_leia.scss */
 .leia-back:hover, .leia-back:focus {
   text-decoration: underline;
 }
+/* line 52, ../scss/_leia.scss */
+.leia-back:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+}
 
-/* line 35, ../scss/_leia.scss */
+/* line 57, ../scss/_leia.scss */
 .leia-recurs-title {
   font-family: 'Fira Sans', sans-serif;
   font-weight: 700;
@@ -29,7 +34,7 @@
   margin-bottom: 25px;
 }
 
-/* line 43, ../scss/_leia.scss */
+/* line 65, ../scss/_leia.scss */
 .leia-fitxa {
   background: #fff;
   border: 1px solid #e2e8f0;
@@ -38,18 +43,18 @@
   padding: 16px 32px;
   margin: 0;
 }
-/* line 51, ../scss/_leia.scss */
+/* line 73, ../scss/_leia.scss */
 .leia-fitxa__row {
   display: flex;
   gap: 24px;
   align-items: flex-start;
   padding: 16px 0;
 }
-/* line 57, ../scss/_leia.scss */
+/* line 79, ../scss/_leia.scss */
 .leia-fitxa__row + .leia-fitxa__row {
   border-top: 1px solid #e2e8f0;
 }
-/* line 62, ../scss/_leia.scss */
+/* line 84, ../scss/_leia.scss */
 .leia-fitxa__label {
   flex: 0 0 320px;
   background: #f1f5f9;
@@ -61,7 +66,7 @@
   font-size: 13px;
   color: #334155;
 }
-/* line 74, ../scss/_leia.scss */
+/* line 96, ../scss/_leia.scss */
 .leia-fitxa__value {
   flex: 1 1 0;
   min-width: 0;
@@ -73,40 +78,550 @@
   color: #181818;
   overflow-wrap: break-word;
 }
-/* line 85, ../scss/_leia.scss */
+/* line 107, ../scss/_leia.scss */
 .leia-fitxa__value p,
 .leia-fitxa__value ul,
 .leia-fitxa__value ol {
   margin-bottom: 0.5rem;
 }
-/* line 90, ../scss/_leia.scss */
+/* line 112, ../scss/_leia.scss */
 .leia-fitxa__value p:last-child,
 .leia-fitxa__value ul:last-child,
 .leia-fitxa__value ol:last-child {
   margin-bottom: 0;
 }
-/* line 95, ../scss/_leia.scss */
+/* line 117, ../scss/_leia.scss */
 .leia-fitxa__value a {
   color: #006bc2;
   text-decoration: underline;
 }
+/* line 121, ../scss/_leia.scss */
+.leia-fitxa__value a:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+}
+@media (max-width: 991.98px) {
+  /* line 128, ../scss/_leia.scss */
+  .leia-fitxa__label {
+    flex-basis: 220px;
+  }
+}
 @media (max-width: 767.98px) {
-  /* line 43, ../scss/_leia.scss */
+  /* line 65, ../scss/_leia.scss */
   .leia-fitxa {
     padding: 8px 16px;
   }
-  /* line 104, ../scss/_leia.scss */
+  /* line 136, ../scss/_leia.scss */
   .leia-fitxa__row {
     flex-direction: column;
     gap: 8px;
   }
-  /* line 109, ../scss/_leia.scss */
+  /* line 141, ../scss/_leia.scss */
   .leia-fitxa__label {
     flex-basis: auto;
     width: 100%;
   }
-  /* line 114, ../scss/_leia.scss */
+  /* line 146, ../scss/_leia.scss */
   .leia-fitxa__value {
     padding: 0 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* line 152, ../scss/_leia.scss */
+  .leia-recurs-title {
+    font-size: 26px;
+  }
+}
+
+/* line 161, ../scss/_leia.scss */
+header:has(> .leia-hero) {
+  margin-bottom: 0;
+}
+
+/* line 165, ../scss/_leia.scss */
+.leia-hero {
+  background-color: #155dfc;
+  background-image: linear-gradient(to right, #155dfc, #9810fa);
+  border-image: linear-gradient(to right, #155dfc, #9810fa) fill 0//0 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 60px 0 50px;
+  margin-bottom: 0;
+}
+/* line 178, ../scss/_leia.scss */
+.leia-hero__title.documentFirstHeading {
+  font-family: 'Fira Sans', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: normal;
+  color: #fff !important;
+  margin: 0;
+}
+/* line 187, ../scss/_leia.scss */
+.leia-hero__subtitle {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  color: #eff6ff;
+  margin: -12px 0 0;
+}
+/* line 195, ../scss/_leia.scss */
+.leia-hero__badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #fff;
+}
+@media (max-width: 991.98px) {
+  /* line 165, ../scss/_leia.scss */
+  .leia-hero {
+    padding: 48px 0 40px;
+  }
+  /* line 211, ../scss/_leia.scss */
+  .leia-hero__title.documentFirstHeading {
+    font-size: 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  /* line 165, ../scss/_leia.scss */
+  .leia-hero {
+    padding: 32px 0 28px;
+  }
+  /* line 219, ../scss/_leia.scss */
+  .leia-hero__title.documentFirstHeading {
+    font-size: 32px;
+  }
+  /* line 223, ../scss/_leia.scss */
+  .leia-hero__subtitle {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+
+/* line 230, ../scss/_leia.scss */
+.leia-intro {
+  border-image: linear-gradient(#fff, #fff) fill 0//0 100vw;
+  padding: 40px 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  line-height: 26px;
+  color: #4a5565;
+}
+/* line 238, ../scss/_leia.scss */
+.leia-intro p:last-child {
+  margin-bottom: 0;
+}
+/* line 242, ../scss/_leia.scss */
+.leia-intro strong,
+.leia-intro b {
+  font-weight: 700;
+}
+@media (max-width: 767.98px) {
+  /* line 230, ../scss/_leia.scss */
+  .leia-intro {
+    padding: 28px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* line 254, ../scss/_leia.scss */
+.leia-cataleg {
+  border-image: linear-gradient(#f9fafb, #f9fafb) fill 0//0 100vw;
+  padding: 24px 0 96px;
+}
+@media (max-width: 767.98px) {
+  /* line 254, ../scss/_leia.scss */
+  .leia-cataleg {
+    padding-bottom: 56px;
+  }
+}
+/* line 262, ../scss/_leia.scss */
+.leia-cataleg__header {
+  margin-bottom: 30px;
+}
+/* line 266, ../scss/_leia.scss */
+.leia-cataleg__title {
+  font-family: 'Fira Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #007bc1;
+  margin: 0 0 8px;
+}
+/* line 273, ../scss/_leia.scss */
+#content-core .leia-cataleg .leia-cataleg__title {
+  margin-top: 0;
+}
+@media (max-width: 767.98px) {
+  /* line 266, ../scss/_leia.scss */
+  .leia-cataleg__title {
+    font-size: 26px;
+  }
+}
+/* line 282, ../scss/_leia.scss */
+.leia-cataleg__count {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #4a5565;
+  margin: 0;
+}
+/* line 289, ../scss/_leia.scss */
+.leia-cataleg__filters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+/* line 296, ../scss/_leia.scss */
+.leia-cataleg__empty {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #4a5565;
+  margin: 0;
+}
+
+/* line 304, ../scss/_leia.scss */
+.leia-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* line 309, ../scss/_leia.scss */
+.leia-search__icon {
+  position: absolute;
+  left: 14px;
+  font-size: 18px;
+  line-height: 1;
+  color: #007bc1;
+  pointer-events: none;
+}
+/* line 318, ../scss/_leia.scss */
+.leia-search__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 42px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #181818;
+}
+/* line 329, ../scss/_leia.scss */
+.leia-search__input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+/* line 334, ../scss/_leia.scss */
+.leia-search__input:focus {
+  outline: 2px solid #007bc1;
+  outline-offset: 1px;
+  border-color: #007bc1;
+}
+
+/* line 342, ../scss/_leia.scss */
+.leia-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* line 348, ../scss/_leia.scss */
+.leia-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: #edf2f8;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  line-height: normal;
+  color: #4a5565;
+  cursor: pointer;
+}
+/* line 361, ../scss/_leia.scss */
+.leia-tag:hover {
+  border-color: #007bc1;
+}
+/* line 365, ../scss/_leia.scss */
+.leia-tag:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  /* line 348, ../scss/_leia.scss */
+  .leia-tag {
+    min-height: 36px;
+  }
+}
+/* line 373, ../scss/_leia.scss */
+.leia-tag[aria-pressed="true"] {
+  background: #007bc1;
+  border-color: #007bc1;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* line 381, ../scss/_leia.scss */
+.leia-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+@media (max-width: 767.98px) {
+  /* line 381, ../scss/_leia.scss */
+  .leia-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* line 394, ../scss/_leia.scss */
+.leia-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 28px;
+  margin: 0;
+}
+@media (max-width: 991.98px) {
+  /* line 394, ../scss/_leia.scss */
+  .leia-card {
+    padding: 20px;
+  }
+}
+/* line 408, ../scss/_leia.scss */
+.leia-card[hidden] {
+  display: none;
+}
+/* line 412, ../scss/_leia.scss */
+.leia-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* line 418, ../scss/_leia.scss */
+.leia-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* line 426, ../scss/_leia.scss */
+.leia-card__badges-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* line 432, ../scss/_leia.scss */
+.leia-card__title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  margin: 0 0 -10px;
+}
+/* line 440, ../scss/_leia.scss */
+#content-core .leia-card .leia-card__title {
+  margin-top: 0;
+}
+/* line 444, ../scss/_leia.scss */
+.leia-card__title a {
+  color: #007bc1;
+  text-decoration: none;
+}
+/* line 448, ../scss/_leia.scss */
+.leia-card__title a:hover, .leia-card__title a:focus {
+  text-decoration: underline;
+}
+/* line 453, ../scss/_leia.scss */
+.leia-card__title a:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+}
+@media (max-width: 991.98px) {
+  /* line 432, ../scss/_leia.scss */
+  .leia-card__title {
+    font-size: 19px;
+  }
+}
+/* line 463, ../scss/_leia.scss */
+.leia-card__desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  color: #4a5565;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* line 475, ../scss/_leia.scss */
+.leia-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+/* line 485, ../scss/_leia.scss */
+.leia-card__unit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: 'Roboto', sans-serif;
+}
+/* line 493, ../scss/_leia.scss */
+.leia-card__unit-label {
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #6b7280;
+}
+/* line 501, ../scss/_leia.scss */
+.leia-card__unit-value {
+  font-weight: 500;
+  font-size: 13px;
+  color: #181818;
+}
+/* line 507, ../scss/_leia.scss */
+.leia-card__button {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 8px 16px;
+  border: 1px solid #007bc1;
+  border-radius: 4px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+  color: #007bc1;
+  text-decoration: none;
+}
+/* line 520, ../scss/_leia.scss */
+.leia-card__button:hover {
+  background: #007bc1;
+  color: #fff;
+}
+@media (max-width: 479.98px) {
+  /* line 528, ../scss/_leia.scss */
+  .leia-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* line 533, ../scss/_leia.scss */
+  .leia-card__button {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+/* line 540, ../scss/_leia.scss */
+.leia-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: #e0f2fe;
+  border-radius: 100px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: normal;
+  color: #0069a3;
+  white-space: nowrap;
+}
+/* line 553, ../scss/_leia.scss */
+.leia-badge--strong {
+  font-weight: 600;
+}
+
+/* line 558, ../scss/_leia.scss */
+.leia-pagination {
+  display: flex;
+  justify-content: center;
+}
+/* line 562, ../scss/_leia.scss */
+.leia-pagination[hidden] {
+  display: none;
+}
+/* line 566, ../scss/_leia.scss */
+.leia-pagination .pagination {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+}
+/* line 572, ../scss/_leia.scss */
+.leia-pagination .page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 40px;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px !important;
+  background: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #007bc1;
+}
+/* line 587, ../scss/_leia.scss */
+.leia-pagination .page-link:hover {
+  border-color: #007bc1;
+}
+/* line 591, ../scss/_leia.scss */
+.leia-pagination .page-link:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+/* line 596, ../scss/_leia.scss */
+.leia-pagination .page-link .bi {
+  font-size: 12px;
+}
+/* line 601, ../scss/_leia.scss */
+.leia-pagination .page-item.active .page-link {
+  background: #007bc1;
+  border-color: #007bc1;
+  color: #fff;
+}
+/* line 607, ../scss/_leia.scss */
+.leia-pagination .page-item.disabled .page-link {
+  color: #9ca3af;
+  background: #fff;
+  border-color: #e2e8f0;
+}
+
+/* line 615, ../scss/_leia.scss */
+.leia-cataleg__title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* line 620, ../scss/_leia.scss */
+  .leia-card__button,
+  .leia-tag {
+    transition: none;
   }
 }

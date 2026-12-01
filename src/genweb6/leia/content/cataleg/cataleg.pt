@@ -5,21 +5,149 @@
       metal:use-macro="context/main_template/macros/master"
       i18n:domain="genweb6.leia">
 
+<head>
+  <metal:block fill-slot="top_slot"
+               tal:define="disable_column_one python:request.set('disable_plone.leftcolumn', 1);
+                           disable_column_two python:request.set('disable_plone.rightcolumn', 1);" />
+</head>
+
 <body>
+
+  <metal:title fill-slot="content-title">
+    <header class="leia-hero">
+      <h1 class="documentFirstHeading leia-hero__title"
+          tal:content="context/Title">Registre: Casos d'ús d'IA</h1>
+      <p class="leia-hero__subtitle"
+         tal:condition="context/Description"
+         tal:content="context/Description">Inventari de solucions...</p>
+      <p class="leia-hero__badge">
+        <span i18n:translate="">Data última actualització:</span>
+        <time tal:attributes="datetime view/last_update_iso"
+              tal:content="view/last_update">10 jul 2026</time>
+      </p>
+    </header>
+  </metal:title>
+
+  <metal:description fill-slot="content-description"></metal:description>
 
   <metal:content-core fill-slot="content-core">
     <metal:block define-macro="content-core"
-                 tal:define="recursos view/recursos">
+                 tal:define="recursos view/recursos;
+                             intro view/intro;
+                             messages view/messages">
 
-      <ul class="leia-cataleg-list" tal:condition="recursos">
-        <li tal:repeat="recurs recursos">
-          <a tal:attributes="href recurs/getURL"
-             tal:content="recurs/Title">Recurs</a>
-        </li>
-      </ul>
+      <div class="leia-intro" tal:condition="intro"
+           tal:content="structure intro"></div>
 
-      <p class="discreet" tal:condition="not:recursos"
-         i18n:translate="">Encara no hi ha cap recurs en aquest catàleg.</p>
+      <section class="leia-cataleg" aria-labelledby="leia-cataleg-title"
+               tal:attributes="data-msg-all messages/all;
+                               data-msg-filtered messages/filtered;
+                               data-msg-page messages/page;
+                               data-page-size view/page_size">
+
+        <div class="leia-cataleg__header">
+          <h2 id="leia-cataleg-title" class="leia-cataleg__title"
+              i18n:translate="">Catàleg de casos d'ús</h2>
+          <p id="leia-cataleg-count" class="leia-cataleg__count"
+             aria-live="polite" aria-atomic="true"
+             tal:content="view/count_message">Mostrant els 10 casos d'ús...</p>
+        </div>
+
+        <div class="leia-cataleg__filters" tal:condition="recursos">
+          <div class="leia-search">
+            <label for="leia-search-input" class="visually-hidden"
+                   i18n:translate="">Cercar cas d'ús</label>
+            <i class="bi bi-search leia-search__icon" aria-hidden="true"></i>
+            <input type="search" id="leia-search-input" class="leia-search__input"
+                   autocomplete="off"
+                   aria-describedby="leia-cataleg-count"
+                   aria-controls="leia-cataleg-list"
+                   placeholder="Cercar cas d'ús..."
+                   i18n:attributes="placeholder" />
+          </div>
+
+          <div class="leia-tags" role="group"
+               aria-label="Filtrar per tipus"
+               i18n:attributes="aria-label"
+               tal:define="tags view/tags"
+               tal:condition="tags">
+            <button type="button" class="leia-tag" aria-pressed="false"
+                    tal:repeat="tag tags"
+                    tal:attributes="data-tipus tag/token"
+                    tal:content="tag/title">Xatbot</button>
+          </div>
+        </div>
+
+        <ul id="leia-cataleg-list" class="leia-cards" tal:condition="recursos"
+            aria-labelledby="leia-cataleg-title">
+          <li class="leia-card" tal:repeat="recurs recursos"
+              tal:attributes="data-tipus recurs/tipus;
+                              data-search recurs/search">
+            <div class="leia-card__body">
+              <div class="leia-card__badges">
+                <div class="leia-card__badges-group">
+                  <span class="leia-badge leia-badge--strong"
+                        tal:condition="recurs/estat"
+                        tal:content="recurs/estat">Producció</span>
+                  <span class="leia-badge leia-badge--strong"
+                        tal:condition="recurs/tipus_title"
+                        tal:content="recurs/tipus_title">Xatbot</span>
+                </div>
+                <span class="leia-badge" tal:condition="recurs/risc"
+                      i18n:translate="">Risc: <span i18n:name="risc" tal:replace="recurs/risc">Limitat</span></span>
+              </div>
+              <h3 class="leia-card__title">
+                <a tal:attributes="href recurs/url"
+                   tal:content="recurs/title">Xatbot de l'e-Secretaria</a>
+              </h3>
+              <p class="leia-card__desc"
+                 tal:condition="recurs/descripcio"
+                 tal:content="recurs/descripcio">Descripció</p>
+            </div>
+            <div class="leia-card__footer">
+              <div class="leia-card__unit" tal:condition="recurs/unitat">
+                <span class="leia-card__unit-label"
+                      i18n:translate="">Unitat responsable</span>
+                <span class="leia-card__unit-value"
+                      tal:content="recurs/unitat">SGA</span>
+              </div>
+              <a class="leia-card__button" tal:attributes="href recurs/url"
+                 aria-hidden="true" tabindex="-1"
+                 i18n:translate="">Veure fitxa</a>
+            </div>
+          </li>
+        </ul>
+
+        <nav class="leia-pagination" hidden="hidden"
+             aria-label="Paginació" i18n:attributes="aria-label"
+             tal:condition="recursos">
+          <ul class="pagination">
+            <li class="page-item leia-pagination__prev">
+              <button type="button" class="page-link" data-page="prev">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                <span i18n:translate="">Anterior</span>
+              </button>
+            </li>
+            <li class="page-item leia-pagination__next">
+              <button type="button" class="page-link" data-page="next">
+                <span i18n:translate="">Següent</span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <p class="leia-cataleg__empty" hidden="hidden"
+           tal:condition="recursos"
+           i18n:translate="">No s'ha trobat cap cas d'ús amb aquests criteris.</p>
+
+        <p class="leia-cataleg__empty" tal:condition="not:recursos"
+           i18n:translate="">Encara no hi ha cap recurs en aquest catàleg.</p>
+
+      </section>
+
+      <script type="text/javascript" defer="defer"
+              tal:attributes="src string:${view/portal_url}/++theme++genweb6.leia/js/cataleg.min.js"></script>
 
     </metal:block>
   </metal:content-core>

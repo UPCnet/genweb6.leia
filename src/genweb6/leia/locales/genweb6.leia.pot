@@ -45,6 +45,9 @@ msgstr ""
 msgid "Desenvolupament"
 msgstr ""
 
+msgid "Producció"
+msgstr ""
+
 msgid "Descripció"
 msgstr ""
 
@@ -94,4 +97,85 @@ msgid "Avaluació de riscos"
 msgstr ""
 
 msgid "Data d'alta / Estat"
+msgstr ""
+
+msgid "Data última actualització:"
+msgstr ""
+
+msgid "Catàleg de casos d'ús"
+msgstr ""
+
+#. Default: "Mostrant els ${total} casos d'ús d'intel·ligència artificial registrats actualment a la universitat."
+msgid "leia_cataleg_count_all"
+msgstr ""
+
+#. Default: "Mostrant ${count} de ${total} casos d'ús."
+msgid "leia_cataleg_count_filtered"
+msgstr ""
+
+msgid "Cercar cas d'ús"
+msgstr ""
+
+msgid "Cercar cas d'ús..."
+msgstr ""
+
+msgid "Filtrar per tipus"
+msgstr ""
+
+msgid "Risc: ${risc}"
+msgstr ""
+
+msgid "Unitat responsable"
+msgstr ""
+
+msgid "Veure fitxa"
+msgstr ""
+
+msgid "No s'ha trobat cap cas d'ús amb aquests criteris."
+msgstr ""
+
+msgid "Paginació"
+msgstr ""
+
+msgid "Anterior"
+msgstr ""
+
+msgid "Següent"
+msgstr ""
+
+#. Default: "Pàgina ${page}"
+msgid "leia_cataleg_page"
+msgstr ""
+
+msgid "Per determinar"
+msgstr ""
+
+msgid "Mínim"
+msgstr ""
+
+msgid "Limitat"
+msgstr ""
+
+msgid "Alt"
+msgstr ""
+
+msgid "Inacceptable"
+msgstr ""
+
+msgid "Algorisme"
+msgstr ""
+
+msgid "IA generativa"
+msgstr ""
+
+msgid "Analítica predictiva"
+msgstr ""
+
+msgid "Visió artificial"
+msgstr ""
+
+msgid "Veu i llenguatge"
+msgstr ""
+
+msgid "Automatització"
 msgstr ""

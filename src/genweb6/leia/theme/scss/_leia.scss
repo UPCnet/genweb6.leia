@@ -7,6 +7,24 @@ $leia-border: #e2e8f0;
 $leia-label-bg: #f1f5f9;
 $leia-label-color: #334155;
 $leia-text: #181818;
+$leia-muted: #4a5565;
+$leia-badge-bg: #e0f2fe;
+// Ajustos de contrast AA respecte al Figma (text petit):
+$leia-badge-text: #0069a3;   // Figma #007bc1 sobre #e0f2fe: 3.98:1 -> 5.16:1
+$leia-subtle: #6b7280;       // Figma #999 / #9ca3af: 2.5-2.9:1 -> 4.83:1
+$leia-tag-bg: #edf2f8;
+$leia-section-bg: #f9fafb;
+
+// Fons a tot l'ample de la finestra sense sortir del .container de genweb:
+// border-image amb outset pinta fora de la caixa sense afegir scroll.
+@mixin leia-full-bleed($background) {
+  border-image: $background fill 0 / / 0 100vw;
+}
+
+@mixin leia-focus {
+  outline: 2px solid $leia-blue;
+  outline-offset: 2px;
+}
 
 // Fitxa de recurs (Figma: fitxa-detall-cas-us)
 
@@ -29,6 +47,10 @@ $leia-text: #181818;
   &:hover,
   &:focus {
     text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include leia-focus;
   }
 }
 
@@ -95,6 +117,16 @@ $leia-text: #181818;
     a {
       color: $leia-link;
       text-decoration: underline;
+
+      &:focus-visible {
+        @include leia-focus;
+      }
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    &__label {
+      flex-basis: 220px;
     }
   }
 
@@ -114,5 +146,479 @@ $leia-text: #181818;
     &__value {
       padding: 0 12px;
     }
+  }
+}
+
+.leia-recurs-title {
+  @media (max-width: 767.98px) {
+    font-size: 26px;
+  }
+}
+
+// Catàleg (Figma: registre-casos-us-ia)
+
+// El <header> de genweb que embolcalla el títol deixa 32px sota el hero
+header:has(> .leia-hero) {
+  margin-bottom: 0;
+}
+
+.leia-hero {
+  // Fons real de reserva: el border-image (a tot l'ample) el tapa, però el
+  // text no queda mai sobre blanc si no es pinta (i les eines d'a11y el veuen).
+  background-color: #155dfc;
+  background-image: linear-gradient(to right, #155dfc, #9810fa);
+  @include leia-full-bleed(linear-gradient(to right, #155dfc, #9810fa));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 60px 0 50px;
+  margin-bottom: 0;
+
+  &__title.documentFirstHeading {
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: normal;
+    color: #fff !important; // genweb força h1 { color: ... !important }
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 20px;
+    line-height: 28px;
+    color: #eff6ff; // Figma #dbeafe: 4.30:1 sobre #155dfc -> 4.9:1
+    margin: -12px 0 0;
+  }
+
+  &__badge {
+    // Figma: blanc al 10% (4.47:1); al 6% + vora manté l'aspecte i passa AA
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  @media (max-width: 991.98px) {
+    padding: 48px 0 40px;
+
+    &__title.documentFirstHeading {
+      font-size: 40px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    padding: 32px 0 28px;
+
+    &__title.documentFirstHeading {
+      font-size: 32px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+      line-height: 24px;
+    }
+  }
+}
+
+.leia-intro {
+  @include leia-full-bleed(linear-gradient(#fff, #fff));
+  padding: 40px 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  line-height: 26px;
+  color: $leia-muted;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  @media (max-width: 767.98px) {
+    padding: 28px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.leia-cataleg {
+  @include leia-full-bleed(linear-gradient($leia-section-bg, $leia-section-bg));
+  padding: 24px 0 96px;
+
+  @media (max-width: 767.98px) {
+    padding-bottom: 56px;
+  }
+
+  &__header {
+    margin-bottom: 30px;
+  }
+
+  &__title {
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: $leia-blue;
+    margin: 0 0 8px;
+
+    #content-core .leia-cataleg & {
+      margin-top: 0;
+    }
+
+    @media (max-width: 767.98px) {
+      font-size: 26px;
+    }
+  }
+
+  &__count {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    color: $leia-muted;
+    margin: 0;
+  }
+
+  &__filters {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  &__empty {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    color: $leia-muted;
+    margin: 0;
+  }
+}
+
+.leia-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &__icon {
+    position: absolute;
+    left: 14px;
+    font-size: 18px;
+    line-height: 1;
+    color: $leia-blue;
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 42px;
+    background: #fff;
+    border: 1px solid $leia-border;
+    border-radius: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: $leia-text;
+
+    &::placeholder {
+      color: $leia-subtle;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 2px solid $leia-blue;
+      outline-offset: 1px;
+      border-color: $leia-blue;
+    }
+  }
+}
+
+.leia-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leia-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: $leia-tag-bg;
+  border: 1px solid $leia-border;
+  border-radius: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  line-height: normal;
+  color: $leia-muted;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $leia-blue;
+  }
+
+  &:focus-visible {
+    @include leia-focus;
+  }
+
+  @media (pointer: coarse) {
+    min-height: 36px;
+  }
+
+  &[aria-pressed="true"] {
+    background: $leia-blue;
+    border-color: $leia-blue;
+    color: #fff;
+    font-weight: 500;
+  }
+}
+
+.leia-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.leia-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid $leia-border;
+  border-radius: 8px;
+  padding: 28px;
+  margin: 0;
+
+  @media (max-width: 991.98px) {
+    padding: 20px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__badges-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__title {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: normal;
+    margin: 0 0 -10px;
+
+    // supera div#content-core hN:not(:first-child) de genweb
+    #content-core .leia-card & {
+      margin-top: 0;
+    }
+
+    a {
+      color: $leia-blue;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        @include leia-focus;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      font-size: 19px;
+    }
+  }
+
+  &__desc {
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    line-height: 22px;
+    color: $leia-muted;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid $leia-border;
+  }
+
+  &__unit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  &__unit-label {
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: $leia-subtle;
+  }
+
+  &__unit-value {
+    font-weight: 500;
+    font-size: 13px;
+    color: $leia-text;
+  }
+
+  &__button {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 8px 16px;
+    border: 1px solid $leia-blue;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: normal;
+    color: $leia-blue;
+    text-decoration: none;
+
+    &:hover {
+      background: $leia-blue;
+      color: #fff;
+    }
+  }
+
+  // Mòbil estret: unitat a dalt i botó a tot l'ample
+  @media (max-width: 479.98px) {
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__button {
+      margin-left: 0;
+      text-align: center;
+    }
+  }
+}
+
+.leia-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: $leia-badge-bg;
+  border-radius: 100px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: normal;
+  color: $leia-badge-text;
+  white-space: nowrap;
+
+  &--strong {
+    font-weight: 600;
+  }
+}
+
+.leia-pagination {
+  display: flex;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 40px;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid $leia-border;
+    border-radius: 4px !important;
+    background: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: $leia-blue;
+
+    &:hover {
+      border-color: $leia-blue;
+    }
+
+    &:focus-visible {
+      @include leia-focus;
+      box-shadow: none;
+    }
+
+    .bi {
+      font-size: 12px;
+    }
+  }
+
+  .page-item.active .page-link {
+    background: $leia-blue;
+    border-color: $leia-blue;
+    color: #fff;
+  }
+
+  .page-item.disabled .page-link {
+    color: #9ca3af;
+    background: #fff;
+    border-color: $leia-border;
+  }
+}
+
+// El títol rep el focus en canviar de pàgina; sense marc en fer clic
+.leia-cataleg__title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leia-card__button,
+  .leia-tag {
+    transition: none;
   }
 }

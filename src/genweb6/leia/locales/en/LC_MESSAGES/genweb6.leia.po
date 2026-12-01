@@ -48,6 +48,9 @@ msgstr "Status"
 msgid "Desenvolupament"
 msgstr "Development"
 
+msgid "Producció"
+msgstr "Production"
+
 msgid "Descripció"
 msgstr "Description"
 
@@ -98,3 +101,84 @@ msgstr "Risk assessment"
 
 msgid "Data d'alta / Estat"
 msgstr "Registration date / Status"
+
+msgid "Data última actualització:"
+msgstr "Last updated:"
+
+msgid "Catàleg de casos d'ús"
+msgstr "Use case catalogue"
+
+#. Default: "Mostrant els ${total} casos d'ús d'intel·ligència artificial registrats actualment a la universitat."
+msgid "leia_cataleg_count_all"
+msgstr "Showing the ${total} artificial intelligence use cases currently registered at the university."
+
+#. Default: "Mostrant ${count} de ${total} casos d'ús."
+msgid "leia_cataleg_count_filtered"
+msgstr "Showing ${count} of ${total} use cases."
+
+msgid "Cercar cas d'ús"
+msgstr "Search use case"
+
+msgid "Cercar cas d'ús..."
+msgstr "Search use case..."
+
+msgid "Filtrar per tipus"
+msgstr "Filter by type"
+
+msgid "Risc: ${risc}"
+msgstr "Risk: ${risc}"
+
+msgid "Unitat responsable"
+msgstr "Responsible unit"
+
+msgid "Veure fitxa"
+msgstr "View details"
+
+msgid "No s'ha trobat cap cas d'ús amb aquests criteris."
+msgstr "No use cases match these criteria."
+
+msgid "Paginació"
+msgstr "Pagination"
+
+msgid "Anterior"
+msgstr "Previous"
+
+msgid "Següent"
+msgstr "Next"
+
+#. Default: "Pàgina ${page}"
+msgid "leia_cataleg_page"
+msgstr "Page ${page}"
+
+msgid "Per determinar"
+msgstr "To be determined"
+
+msgid "Mínim"
+msgstr "Minimal"
+
+msgid "Limitat"
+msgstr "Limited"
+
+msgid "Alt"
+msgstr "High"
+
+msgid "Inacceptable"
+msgstr "Unacceptable"
+
+msgid "Algorisme"
+msgstr "Algorithm"
+
+msgid "IA generativa"
+msgstr "Generative AI"
+
+msgid "Analítica predictiva"
+msgstr "Predictive analytics"
+
+msgid "Visió artificial"
+msgstr "Computer vision"
+
+msgid "Veu i llenguatge"
+msgstr "Speech and language"
+
+msgid "Automatització"
+msgstr "Automation"

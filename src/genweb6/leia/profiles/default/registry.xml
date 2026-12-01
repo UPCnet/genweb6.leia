@@ -14,6 +14,16 @@
 
   </records>
 
+  <!-- El catàleg apareix als menús de navegació i al mapa del lloc.
+       purge="false": s'afegeix a la llista existent sense substituir-la. -->
+  <record name="plone.displayed_types"
+          interface="plone.base.interfaces.controlpanel.INavigationSchema"
+          field="displayed_types">
+    <value purge="false">
+      <element>genweb6.leia.cataleg</element>
+    </value>
+  </record>
+
   <!-- folder_contents (pat-structure): plone.icon.contenttype + portal type normalitzat -->
   <record name="plone.icon.contenttype/genweb6-leia-cataleg">
     <field type="plone.registry.field.TextLine">

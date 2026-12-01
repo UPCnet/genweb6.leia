@@ -36,7 +36,9 @@
         <div class="leia-fitxa__row" tal:condition="python:data_estat or estat">
           <dt class="leia-fitxa__label" i18n:translate="">Data d'alta / Estat</dt>
           <dd class="leia-fitxa__value">
-            <tal:data tal:condition="data_estat" tal:content="data_estat">15/07/2026</tal:data>
+            <time tal:condition="data_estat"
+                  tal:attributes="datetime view/data_estat_iso"
+                  tal:content="data_estat">15/07/2026</time>
             <tal:sep tal:condition="python:data_estat and estat"> · </tal:sep>
             <tal:estat tal:condition="estat" tal:content="estat">Desenvolupament</tal:estat>
           </dd>

@@ -12,4 +12,9 @@
     name="genweb6.leia.vocabularies.tipus"
     />
 
+  <utility
+    component=".vocabularies.NivellsRiscVocabularyFactory"
+    name="genweb6.leia.vocabularies.nivells_risc"
+    />
+
 </configure>

@@ -4,5 +4,6 @@
   <dependencies>
     <dependency>profile-genweb6.core:default</dependency>
     <dependency>profile-genweb6.theme:default</dependency>
+    <dependency>profile-genweb6.upc:default</dependency>
   </dependencies>
 </metadata>

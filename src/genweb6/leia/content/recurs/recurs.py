@@ -103,9 +103,11 @@ class IRecurs(model.Schema, IDexteritySchema):
         required=False,
     )
 
-    nivell_risc = RichText(
+    nivell_risc = schema.Choice(
         title=_(u'Nivell de risc (RIA)'),
-        required=False,
+        vocabulary='genweb6.leia.vocabularies.nivells_risc',
+        default='per_determinar',
+        required=True,
     )
 
     avaluacio_riscos = RichText(
@@ -160,11 +162,19 @@ class View(BrowserView):
         data = self.context.data_estat
         return data.strftime('%d/%m/%Y') if isinstance(data, datetime) else None
 
+    def data_estat_iso(self):
+        data = self.context.data_estat
+        return data.date().isoformat() if isinstance(data, datetime) else None
+
     def estat(self):
         return self._term_title('genweb6.leia.vocabularies.estats', self.context.estat)
 
     def tipus(self):
         return self._term_title('genweb6.leia.vocabularies.tipus', self.context.tipus)
+
+    def nivell_risc(self):
+        return self._term_title('genweb6.leia.vocabularies.nivells_risc',
+                                self.context.nivell_risc)
 
     def descripcio(self):
         return self._richtext('descripcio')
@@ -177,6 +187,12 @@ class View(BrowserView):
                 value = _(u'Sí') if self.context.dades_personals else _(u'No')
                 rows.append({'name': name, 'label': label,
                              'value': value, 'html': False})
+                continue
+            if name == 'nivell_risc':
+                value = self.nivell_risc()
+                if value:
+                    rows.append({'name': name, 'label': label,
+                                 'value': value, 'html': False})
                 continue
             html = self._richtext(name)
             if html:
