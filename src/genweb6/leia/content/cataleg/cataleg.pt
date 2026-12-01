@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="genweb6.leia">
+
+<body>
+
+  <metal:content-core fill-slot="content-core">
+    <metal:block define-macro="content-core"
+                 tal:define="recursos view/recursos">
+
+      <ul class="leia-cataleg-list" tal:condition="recursos">
+        <li tal:repeat="recurs recursos">
+          <a tal:attributes="href recurs/getURL"
+             tal:content="recurs/Title">Recurs</a>
+        </li>
+      </ul>
+
+      <p class="discreet" tal:condition="not:recursos"
+         i18n:translate="">Encara no hi ha cap recurs en aquest catàleg.</p>
+
+    </metal:block>
+  </metal:content-core>
+
+</body>
+</html>

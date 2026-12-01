@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Plone Team@UPCnet <plone.team@upcnet.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: genweb6.leia\n"
+
+msgid "Catàleg"
+msgstr ""
+
+msgid "Catàleg de recursos LEIA"
+msgstr ""
+
+msgid "Recurs"
+msgstr ""
+
+msgid "Recurs del catàleg LEIA"
+msgstr ""
+
+msgid "Encara no hi ha cap recurs en aquest catàleg."
+msgstr ""
+
+msgid "Tornar al catàleg"
+msgstr ""
+
+msgid "Codi"
+msgstr ""
+
+msgid "Nom"
+msgstr ""
+
+msgid "Data del canvi d'estat"
+msgstr ""
+
+msgid "Estat"
+msgstr ""
+
+msgid "Desenvolupament"
+msgstr ""
+
+msgid "Descripció"
+msgstr ""
+
+msgid "Tipus"
+msgstr ""
+
+msgid "Xatbot"
+msgstr ""
+
+msgid "Informació d'entrada"
+msgstr ""
+
+msgid "Tractament de dades"
+msgstr ""
+
+msgid "S'inclouen dades personals"
+msgstr ""
+
+msgid "Sí"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Model i infraestructura"
+msgstr ""
+
+msgid "Unitat funcional"
+msgstr ""
+
+msgid "Responsable funcional"
+msgstr ""
+
+msgid "Responsable TIC"
+msgstr ""
+
+msgid "Accés"
+msgstr ""
+
+msgid "Integracions i ús d'eines (MCP o altres)"
+msgstr ""
+
+msgid "Nivell de risc (RIA)"
+msgstr ""
+
+msgid "Avaluació de riscos"
+msgstr ""
+
+msgid "Data d'alta / Estat"
+msgstr ""

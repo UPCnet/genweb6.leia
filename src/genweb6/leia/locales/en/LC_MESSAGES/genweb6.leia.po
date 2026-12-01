@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Plone Team@UPCnet <plone.team@upcnet.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language-Code: en\n"
+"Language-Name: English\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: genweb6.leia\n"
+"Language: en\n"
+
+msgid "Catàleg"
+msgstr "Catalogue"
+
+msgid "Catàleg de recursos LEIA"
+msgstr "LEIA resources catalogue"
+
+msgid "Recurs"
+msgstr "Resource"
+
+msgid "Recurs del catàleg LEIA"
+msgstr "LEIA catalogue resource"
+
+msgid "Encara no hi ha cap recurs en aquest catàleg."
+msgstr "There are no resources in this catalogue yet."
+
+msgid "Tornar al catàleg"
+msgstr "Back to the catalogue"
+
+msgid "Codi"
+msgstr "Code"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Data del canvi d'estat"
+msgstr "Status change date"
+
+msgid "Estat"
+msgstr "Status"
+
+msgid "Desenvolupament"
+msgstr "Development"
+
+msgid "Descripció"
+msgstr "Description"
+
+msgid "Tipus"
+msgstr "Type"
+
+msgid "Xatbot"
+msgstr "Chatbot"
+
+msgid "Informació d'entrada"
+msgstr "Input information"
+
+msgid "Tractament de dades"
+msgstr "Data processing"
+
+msgid "S'inclouen dades personals"
+msgstr "Includes personal data"
+
+msgid "Sí"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Model i infraestructura"
+msgstr "Model and infrastructure"
+
+msgid "Unitat funcional"
+msgstr "Functional unit"
+
+msgid "Responsable funcional"
+msgstr "Functional manager"
+
+msgid "Responsable TIC"
+msgstr "ICT manager"
+
+msgid "Accés"
+msgstr "Access"
+
+msgid "Integracions i ús d'eines (MCP o altres)"
+msgstr "Integrations and use of tools (MCP or others)"
+
+msgid "Nivell de risc (RIA)"
+msgstr "Risk level (AI Act)"
+
+msgid "Avaluació de riscos"
+msgstr "Risk assessment"
+
+msgid "Data d'alta / Estat"
+msgstr "Registration date / Status"

@@ -1,0 +1,17 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  i18n_domain="genweb6.leia">
+
+  <subscriber
+    for=".content.recurs.recurs.IRecurs
+         zope.lifecycleevent.interfaces.IObjectAddedEvent"
+    handler=".subscribers.update_data_estat"
+    />
+
+  <subscriber
+    for=".content.recurs.recurs.IRecurs
+         zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+    handler=".subscribers.update_data_estat"
+    />
+
+</configure>

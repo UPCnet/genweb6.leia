@@ -1,0 +1,69 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="genweb6.leia">
+
+<head>
+  <metal:block fill-slot="top_slot"
+               tal:define="disable_column_one python:request.set('disable_plone.leftcolumn', 1);
+                           disable_column_two python:request.set('disable_plone.rightcolumn', 1);" />
+</head>
+
+<body>
+
+  <metal:title fill-slot="content-title">
+    <a class="leia-back" tal:attributes="href view/parent_url">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      <span i18n:translate="">Tornar al catàleg</span>
+    </a>
+    <h1 class="documentFirstHeading leia-recurs-title"
+        tal:content="view/heading">2.3. Xatbot per PheDra: Estudis de doctorat</h1>
+  </metal:title>
+
+  <metal:description fill-slot="content-description"></metal:description>
+
+  <metal:content-core fill-slot="content-core">
+    <metal:block define-macro="content-core"
+                 tal:define="data_estat view/data_estat;
+                             estat view/estat;
+                             tipus view/tipus;
+                             descripcio view/descripcio">
+
+      <dl class="leia-fitxa">
+
+        <div class="leia-fitxa__row" tal:condition="python:data_estat or estat">
+          <dt class="leia-fitxa__label" i18n:translate="">Data d'alta / Estat</dt>
+          <dd class="leia-fitxa__value">
+            <tal:data tal:condition="data_estat" tal:content="data_estat">15/07/2026</tal:data>
+            <tal:sep tal:condition="python:data_estat and estat"> · </tal:sep>
+            <tal:estat tal:condition="estat" tal:content="estat">Desenvolupament</tal:estat>
+          </dd>
+        </div>
+
+        <div class="leia-fitxa__row" tal:condition="descripcio">
+          <dt class="leia-fitxa__label" i18n:translate="">Descripció</dt>
+          <dd class="leia-fitxa__value" tal:content="structure descripcio"></dd>
+        </div>
+
+        <div class="leia-fitxa__row" tal:condition="tipus">
+          <dt class="leia-fitxa__label" i18n:translate="">Tipus</dt>
+          <dd class="leia-fitxa__value" tal:content="tipus">Xatbot</dd>
+        </div>
+
+        <div class="leia-fitxa__row" tal:repeat="row view/rows">
+          <dt class="leia-fitxa__label" tal:content="row/label">Label</dt>
+          <dd class="leia-fitxa__value" tal:condition="row/html"
+              tal:content="structure row/value"></dd>
+          <dd class="leia-fitxa__value" tal:condition="not:row/html"
+              tal:content="row/value"></dd>
+        </div>
+
+      </dl>
+
+    </metal:block>
+  </metal:content-core>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Plone Team@UPCnet <plone.team@upcnet.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language-Code: es\n"
+"Language-Name: Spanish\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: genweb6.leia\n"
+"Language: es\n"
+
+msgid "Catàleg"
+msgstr "Catálogo"
+
+msgid "Catàleg de recursos LEIA"
+msgstr "Catálogo de recursos LEIA"
+
+msgid "Recurs"
+msgstr "Recurso"
+
+msgid "Recurs del catàleg LEIA"
+msgstr "Recurso del catálogo LEIA"
+
+msgid "Encara no hi ha cap recurs en aquest catàleg."
+msgstr "Todavía no hay ningún recurso en este catálogo."
+
+msgid "Tornar al catàleg"
+msgstr "Volver al catálogo"
+
+msgid "Codi"
+msgstr "Código"
+
+msgid "Nom"
+msgstr "Nombre"
+
+msgid "Data del canvi d'estat"
+msgstr "Fecha del cambio de estado"
+
+msgid "Estat"
+msgstr "Estado"
+
+msgid "Desenvolupament"
+msgstr "Desarrollo"
+
+msgid "Descripció"
+msgstr "Descripción"
+
+msgid "Tipus"
+msgstr "Tipo"
+
+msgid "Xatbot"
+msgstr "Chatbot"
+
+msgid "Informació d'entrada"
+msgstr "Información de entrada"
+
+msgid "Tractament de dades"
+msgstr "Tratamiento de datos"
+
+msgid "S'inclouen dades personals"
+msgstr "Se incluyen datos personales"
+
+msgid "Sí"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Model i infraestructura"
+msgstr "Modelo e infraestructura"
+
+msgid "Unitat funcional"
+msgstr "Unidad funcional"
+
+msgid "Responsable funcional"
+msgstr "Responsable funcional"
+
+msgid "Responsable TIC"
+msgstr "Responsable TIC"
+
+msgid "Accés"
+msgstr "Acceso"
+
+msgid "Integracions i ús d'eines (MCP o altres)"
+msgstr "Integraciones y uso de herramientas (MCP u otras)"
+
+msgid "Nivell de risc (RIA)"
+msgstr "Nivel de riesgo (RIA)"
+
+msgid "Avaluació de riscos"
+msgstr "Evaluación de riesgos"
+
+msgid "Data d'alta / Estat"
+msgstr "Fecha de alta / Estado"

@@ -1,0 +1,15 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  i18n_domain="genweb6.leia">
+
+  <utility
+    component=".vocabularies.EstatsVocabularyFactory"
+    name="genweb6.leia.vocabularies.estats"
+    />
+
+  <utility
+    component=".vocabularies.TipusVocabularyFactory"
+    name="genweb6.leia.vocabularies.tipus"
+    />
+
+</configure>

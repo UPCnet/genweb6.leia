@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Plone Team@UPCnet <plone.team@upcnet.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language-Code: ca\n"
+"Language-Name: Catalan\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: genweb6.leia\n"
+"Language: ca\n"
+
+msgid "Catàleg"
+msgstr "Catàleg"
+
+msgid "Catàleg de recursos LEIA"
+msgstr "Catàleg de recursos LEIA"
+
+msgid "Recurs"
+msgstr "Recurs"
+
+msgid "Recurs del catàleg LEIA"
+msgstr "Recurs del catàleg LEIA"
+
+msgid "Encara no hi ha cap recurs en aquest catàleg."
+msgstr "Encara no hi ha cap recurs en aquest catàleg."
+
+msgid "Tornar al catàleg"
+msgstr "Tornar al catàleg"
+
+msgid "Codi"
+msgstr "Codi"
+
+msgid "Nom"
+msgstr "Nom"
+
+msgid "Data del canvi d'estat"
+msgstr "Data del canvi d'estat"
+
+msgid "Estat"
+msgstr "Estat"
+
+msgid "Desenvolupament"
+msgstr "Desenvolupament"
+
+msgid "Descripció"
+msgstr "Descripció"
+
+msgid "Tipus"
+msgstr "Tipus"
+
+msgid "Xatbot"
+msgstr "Xatbot"
+
+msgid "Informació d'entrada"
+msgstr "Informació d'entrada"
+
+msgid "Tractament de dades"
+msgstr "Tractament de dades"
+
+msgid "S'inclouen dades personals"
+msgstr "S'inclouen dades personals"
+
+msgid "Sí"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Model i infraestructura"
+msgstr "Model i infraestructura"
+
+msgid "Unitat funcional"
+msgstr "Unitat funcional"
+
+msgid "Responsable funcional"
+msgstr "Responsable funcional"
+
+msgid "Responsable TIC"
+msgstr "Responsable TIC"
+
+msgid "Accés"
+msgstr "Accés"
+
+msgid "Integracions i ús d'eines (MCP o altres)"
+msgstr "Integracions i ús d'eines (MCP o altres)"
+
+msgid "Nivell de risc (RIA)"
+msgstr "Nivell de risc (RIA)"
+
+msgid "Avaluació de riscos"
+msgstr "Avaluació de riscos"
+
+msgid "Data d'alta / Estat"
+msgstr "Data d'alta / Estat"

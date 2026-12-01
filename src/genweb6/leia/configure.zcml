@@ -1,0 +1,47 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+  xmlns:plone="http://namespaces.plone.org/plone"
+  xmlns:i18n="http://namespaces.zope.org/i18n"
+  i18n_domain="genweb6.leia">
+
+  <i18n:registerTranslations directory="locales" />
+
+  <include file="vocabularies.zcml" />
+
+  <include package=".browser" />
+  <include package=".content" />
+
+  <include file="subscribers.zcml" />
+  <include file="upgrades.zcml" />
+
+  <genericsetup:registerProfile
+    name="default"
+    title="genweb6.leia"
+    directory="profiles/default"
+    description="Installs the genweb6.leia add-on."
+    provides="Products.GenericSetup.interfaces.EXTENSION"
+    post_handler=".setuphandlers.post_install"
+    />
+
+  <genericsetup:registerProfile
+    name="uninstall"
+    title="genweb6.leia (uninstall)"
+    directory="profiles/uninstall"
+    description="Uninstalls the genweb6.leia add-on."
+    provides="Products.GenericSetup.interfaces.EXTENSION"
+    post_handler=".setuphandlers.uninstall"
+    />
+
+  <utility
+    factory=".setuphandlers.HiddenProfiles"
+    name="genweb6.leia-hiddenprofiles"
+    />
+
+  <plone:static
+    directory="theme"
+    type="theme"
+    name="genweb6.leia"
+    />
+
+</configure>

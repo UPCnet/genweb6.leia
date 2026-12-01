@@ -1,0 +1,24 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  xmlns:browser="http://namespaces.zope.org/browser"
+  i18n_domain="genweb6.leia">
+
+  <browser:page
+    name="view"
+    for=".cataleg.cataleg.ICataleg"
+    class=".cataleg.cataleg.View"
+    layer="..interfaces.IGenweb6LeiaLayer"
+    permission="zope2.View"
+    template="cataleg/cataleg.pt"
+    />
+
+  <browser:page
+    name="view"
+    for=".recurs.recurs.IRecurs"
+    class=".recurs.recurs.View"
+    layer="..interfaces.IGenweb6LeiaLayer"
+    permission="zope2.View"
+    template="recurs/recurs.pt"
+    />
+
+</configure>
