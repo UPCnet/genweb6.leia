@@ -17,4 +17,14 @@
     name="genweb6.leia.vocabularies.nivells_risc"
     />
 
+  <utility
+    component=".vocabularies.SiNoVocabularyFactory"
+    name="genweb6.leia.vocabularies.si_no"
+    />
+
+  <utility
+    component=".vocabularies.UsuarisVocabularyFactory"
+    name="genweb6.leia.vocabularies.usuaris"
+    />
+
 </configure>

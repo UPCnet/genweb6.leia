@@ -39,8 +39,8 @@ msgstr "Código"
 msgid "Nom"
 msgstr "Nombre"
 
-msgid "Data del canvi d'estat"
-msgstr "Fecha del cambio de estado"
+msgid "Data d'alta"
+msgstr "Fecha de alta"
 
 msgid "Estat"
 msgstr "Estado"
@@ -59,6 +59,9 @@ msgstr "Tipo"
 
 msgid "Xatbot"
 msgstr "Chatbot"
+
+msgid "Aplicació"
+msgstr "Aplicación"
 
 msgid "Informació d'entrada"
 msgstr "Información de entrada"
@@ -86,6 +89,12 @@ msgstr "Responsable funcional"
 
 msgid "Responsable TIC"
 msgstr "Responsable TIC"
+
+msgid "Responsables funcionals"
+msgstr "Responsables funcionales"
+
+msgid "Responsables TIC"
+msgstr "Responsables TIC"
 
 msgid "Accés"
 msgstr "Acceso"
@@ -182,3 +191,9 @@ msgstr "Voz y lenguaje"
 
 msgid "Automatització"
 msgstr "Automatización"
+
+msgid "Cerqueu per nom o per nom d'usuari UPC (mínim ${min} caràcters)."
+msgstr "Buscad por nombre o por nombre de usuario UPC (mínimo ${min} caracteres)."
+
+msgid "Trieu una opció"
+msgstr "Elegid una opción"

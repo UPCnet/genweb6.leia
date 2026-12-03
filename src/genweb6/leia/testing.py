@@ -1,7 +1,4 @@
 # -*- coding: utf-8 -*-
-from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
-
-from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
 from plone.app.testing import PLONE_FIXTURE
@@ -26,7 +23,15 @@ class Genweb6LeiaLayer(PloneSandboxLayer):
         self.loadZCML(package=genweb6.leia)
 
     def setUpPloneSite(self, portal):
-        applyProfile(portal, 'genweb6.leia:default')
+        # Només el perfil del paquet: les dependències (genweb6.core, theme,
+        # upc) munten LDAP, temes, etc. i el codi de genweb6.leia no les
+        # necessita per funcionar.
+        portal.portal_setup.runAllImportStepsFromProfile(
+            'profile-genweb6.leia:default', ignore_dependencies=True)
+        # Com als llocs LEIA: català per defecte (els textos i vocabularis
+        # es tradueixen segons l'idioma).
+        portal.portal_registry['plone.default_language'] = 'ca'
+        portal.portal_registry['plone.available_languages'] = ['ca']
 
 
 GENWEB6_LEIA_FIXTURE = Genweb6LeiaLayer()
@@ -44,11 +49,17 @@ GENWEB6_LEIA_FUNCTIONAL_TESTING = FunctionalTesting(
 )
 
 
-GENWEB6_LEIA_ACCEPTANCE_TESTING = FunctionalTesting(
-    bases=(
-        GENWEB6_LEIA_FIXTURE,
-        REMOTE_LIBRARY_BUNDLE_FIXTURE,
-        z2.ZSERVER_FIXTURE,
-    ),
-    name='Genweb6LeiaLayer:AcceptanceTesting',
-)
+try:
+    from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
+except ImportError:  # plone.app.robotframework no és a la buildout
+    REMOTE_LIBRARY_BUNDLE_FIXTURE = None
+
+if REMOTE_LIBRARY_BUNDLE_FIXTURE is not None:
+    GENWEB6_LEIA_ACCEPTANCE_TESTING = FunctionalTesting(
+        bases=(
+            GENWEB6_LEIA_FIXTURE,
+            REMOTE_LIBRARY_BUNDLE_FIXTURE,
+            z2.ZSERVER_FIXTURE,
+        ),
+        name='Genweb6LeiaLayer:AcceptanceTesting',
+    )

@@ -26,20 +26,20 @@
 
   <metal:content-core fill-slot="content-core">
     <metal:block define-macro="content-core"
-                 tal:define="data_estat view/data_estat;
+                 tal:define="data_alta view/data_alta;
                              estat view/estat;
                              tipus view/tipus;
                              descripcio view/descripcio">
 
       <dl class="leia-fitxa">
 
-        <div class="leia-fitxa__row" tal:condition="python:data_estat or estat">
+        <div class="leia-fitxa__row" tal:condition="python:data_alta or estat">
           <dt class="leia-fitxa__label" i18n:translate="">Data d'alta / Estat</dt>
           <dd class="leia-fitxa__value">
-            <time tal:condition="data_estat"
-                  tal:attributes="datetime view/data_estat_iso"
-                  tal:content="data_estat">15/07/2026</time>
-            <tal:sep tal:condition="python:data_estat and estat"> · </tal:sep>
+            <time tal:condition="data_alta"
+                  tal:attributes="datetime view/data_alta_iso"
+                  tal:content="data_alta">15/07/2026</time>
+            <tal:sep tal:condition="python:data_alta and estat"> · </tal:sep>
             <tal:estat tal:condition="estat" tal:content="estat">Desenvolupament</tal:estat>
           </dd>
         </div>
@@ -56,10 +56,16 @@
 
         <div class="leia-fitxa__row" tal:repeat="row view/rows">
           <dt class="leia-fitxa__label" tal:content="row/label">Label</dt>
-          <dd class="leia-fitxa__value" tal:condition="row/html"
+          <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'html'"
               tal:content="structure row/value"></dd>
-          <dd class="leia-fitxa__value" tal:condition="not:row/html"
+          <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'text'"
               tal:content="row/value"></dd>
+          <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'persones'">
+            <ul class="leia-fitxa__persones">
+              <li tal:repeat="persona row/value"
+                  tal:content="persona">Carles Espadas Ors</li>
+            </ul>
+          </dd>
         </div>
 
       </dl>

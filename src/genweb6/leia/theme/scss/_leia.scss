@@ -124,6 +124,13 @@ $leia-section-bg: #f9fafb;
     }
   }
 
+  // Un responsable per línia
+  &__persones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
   @media (max-width: 991.98px) {
     &__label {
       flex-basis: 220px;

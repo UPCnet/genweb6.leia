@@ -12,7 +12,6 @@
   <include package=".browser" />
   <include package=".content" />
 
-  <include file="subscribers.zcml" />
   <include file="upgrades.zcml" />
 
   <genericsetup:registerProfile

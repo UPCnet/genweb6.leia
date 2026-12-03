@@ -41,6 +41,33 @@ Usage::
     $ npx grunt css       # one-shot CSS build
 
 
+Tests
+-----
+
+The buildout ``bin/test`` only covers ``plone.app.portlets``, so the package
+ships its own runner, ``runtests.py``. It reuses the ``sys.path`` of
+``bin/instance`` and ``bin/test`` (no buildout run needed). Use the buildout's
+Python (the shebang of ``bin/instance``)::
+
+    $ cd genweb6.buildout
+    $ <venv>/bin/python src/genweb6.leia/runtests.py              # all
+    $ <venv>/bin/python src/genweb6.leia/runtests.py -t Recurs    # filter
+    $ PYTHONWARNINGS=ignore <venv>/bin/python src/genweb6.leia/runtests.py
+
+The test site only installs the ``genweb6.leia`` profile (without the
+genweb6.core/theme/upc dependencies) and uses Catalan as default language.
+LDAP is not available: ``tests/base.py`` has ``FakeLDAPPlugin`` to test the
+user search against LDAP-shaped records.
+
+- ``test_setup.py``: install/uninstall.
+- ``test_vocabularies.py``: fixed vocabularies and the user search.
+- ``test_recurs.py``: Recurs schema, widgets and view.
+- ``test_cataleg.py``: Catàleg view.
+- ``test_formulari.py``: add form with a browser (z3c.form).
+
+Every change to the package comes with its tests.
+
+
 License
 -------
 
