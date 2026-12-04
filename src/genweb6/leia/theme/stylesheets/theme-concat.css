@@ -631,3 +631,124 @@ header:has(> .leia-hero) {
     transition: none;
   }
 }
+/* line 635, ../scss/_leia.scss */
+.leia-badge--publicacio {
+  font-weight: 600;
+}
+
+/* line 639, ../scss/_leia.scss */
+.leia-badge--esborrany {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* line 644, ../scss/_leia.scss */
+.leia-badge--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* line 649, ../scss/_leia.scss */
+.leia-badge--intranet {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+/* line 654, ../scss/_leia.scss */
+.leia-cataleg__pendents {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #006bc2;
+}
+/* line 664, ../scss/_leia.scss */
+.leia-cataleg__pendents:focus-visible {
+  outline: 2px solid #007bc1;
+  outline-offset: 2px;
+}
+
+/* line 669, ../scss/_leia.scss */
+.leia-manage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+}
+/* line 677, ../scss/_leia.scss */
+.leia-manage-filters .form-check {
+  margin: 0;
+}
+/* line 681, ../scss/_leia.scss */
+.leia-manage-filters .leia-filter-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* line 686, ../scss/_leia.scss */
+.leia-manage-filters .leia-filter-state .form-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* line 694, ../scss/_leia.scss */
+.leia-pendents {
+  font-family: 'Roboto', sans-serif;
+}
+/* line 697, ../scss/_leia.scss */
+.leia-pendents__count {
+  color: #4a5565;
+  margin-bottom: 16px;
+}
+/* line 702, ../scss/_leia.scss */
+.leia-pendents .leia-search {
+  margin-bottom: 24px;
+}
+/* line 706, ../scss/_leia.scss */
+.leia-pendents__codi {
+  white-space: nowrap;
+  font-weight: 600;
+}
+/* line 711, ../scss/_leia.scss */
+.leia-pendents__title {
+  font-weight: 500;
+}
+/* line 715, ../scss/_leia.scss */
+.leia-pendents__cataleg {
+  color: #4a5565;
+}
+/* line 719, ../scss/_leia.scss */
+.leia-pendents__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* line 726, ../scss/_leia.scss */
+.leia-pendents__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* line 732, ../scss/_leia.scss */
+.leia-pendents__form .form-select {
+  width: auto;
+}
+/* line 737, ../scss/_leia.scss */
+.leia-pendents__comment {
+  min-width: 220px;
+}
+/* line 740, ../scss/_leia.scss */
+.leia-pendents__comment[hidden] {
+  display: none;
+}
+/* line 745, ../scss/_leia.scss */
+.leia-pendents__empty {
+  color: #4a5565;
+}

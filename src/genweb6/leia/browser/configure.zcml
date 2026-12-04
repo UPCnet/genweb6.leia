@@ -7,4 +7,17 @@
 
   <!-- Vistas del paquete (layer="..interfaces.IGenweb6LeiaLayer") -->
 
+  <!-- Pendents d'aprovació: a l'arrel de navegació (la de cada idioma).
+       zope2.View perquè el rol pot ser només d'alguns catàlegs; la vista
+       comprova que l'usuari pugui aprovar en algun (available). -->
+  <browser:page
+    name="leia-pendents"
+    for="plone.base.interfaces.INavigationRoot"
+    class=".pendents.pendents.PendentsView"
+    template="pendents/pendents.pt"
+    layer="..interfaces.IGenweb6LeiaLayer"
+    permission="zope2.View"
+    allowed_attributes="available"
+    />
+
 </configure>

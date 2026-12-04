@@ -39,7 +39,8 @@ module.exports = function (grunt) {
                 // 'js/<nombre>.min.js': '../<ruta>/<fichero>.js'
                 // Las rutas son relativas a src/genweb6/leia/theme
                 files: {
-                    'js/cataleg.min.js': '../content/cataleg/cataleg.js'
+                    'js/cataleg.min.js': '../content/cataleg/cataleg.js',
+                    'js/pendents.min.js': '../browser/pendents/pendents.js'
                 }
             }
         },

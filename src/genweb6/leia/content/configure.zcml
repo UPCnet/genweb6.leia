@@ -21,4 +21,17 @@
     template="recurs/recurs.pt"
     />
 
+  <!-- Noms dels responsables: es resolen en desar, no en mostrar la fitxa -->
+  <subscriber
+    for=".recurs.recurs.IRecurs
+         zope.lifecycleevent.interfaces.IObjectAddedEvent"
+    handler=".recurs.recurs.desa_noms_responsables"
+    />
+
+  <subscriber
+    for=".recurs.recurs.IRecurs
+         zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+    handler=".recurs.recurs.desa_noms_responsables"
+    />
+
 </configure>

@@ -2,7 +2,7 @@
 <object name="genweb6.leia.cataleg" meta_type="Dexterity FTI" i18n:domain="genweb6.leia"
         xmlns:i18n="http://xml.zope.org/namespaces/i18n">
 
-  <property name="title" i18n:translate="">Catàleg</property>
+  <property name="title" i18n:translate="">Catàleg IA</property>
   <property name="description" i18n:translate="">Catàleg de recursos LEIA</property>
   <property name="icon_expr">string:journal-bookmark</property>
   <property name="allow_discussion">False</property>
@@ -10,7 +10,7 @@
 
   <property name="schema">genweb6.leia.content.cataleg.cataleg.ICataleg</property>
   <property name="klass">plone.dexterity.content.Container</property>
-  <property name="add_permission">cmf.AddPortalContent</property>
+  <property name="add_permission">genweb6.leia.AddCataleg</property>
   <property name="factory">genweb6.leia.cataleg</property>
   <property name="link_target"></property>
   <property name="immediate_view">view</property>

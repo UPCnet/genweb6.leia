@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<rolemap>
+
+  <roles>
+    <!-- Redacta recursos i els envia a aprovació -->
+    <role name="LEIA Product Owner"/>
+    <!-- Aprova recursos i gestiona catàlegs -->
+    <role name="LEIA Webmaster"/>
+    <!-- Només veu els camps no públics dels recursos -->
+    <role name="LEIA Viewer"/>
+    <!-- De genweb6.core; els fluxos LEIA el fan servir i es declara aquí
+         perquè no depenguin de l'ordre d'instal·lació. -->
+    <role name="WebMaster"/>
+  </roles>
+
+  <permissions>
+
+    <permission name="genweb6.leia: Add Cataleg" acquire="True">
+      <role name="Manager"/>
+      <role name="LEIA Webmaster"/>
+    </permission>
+
+    <permission name="genweb6.leia: Add Recurs" acquire="True">
+      <role name="Manager"/>
+      <role name="LEIA Webmaster"/>
+      <role name="LEIA Product Owner"/>
+    </permission>
+
+    <permission name="genweb6.leia: Review" acquire="True">
+      <role name="Manager"/>
+      <role name="LEIA Webmaster"/>
+    </permission>
+
+    <permission name="genweb6.leia: Delegate roles" acquire="True">
+      <role name="Manager"/>
+      <role name="LEIA Webmaster"/>
+    </permission>
+
+    <!-- Camps no públics del recurs (recurs.CAMPS_RESTRINGITS) -->
+    <permission name="genweb6.leia: View restricted fields" acquire="True">
+      <role name="Manager"/>
+      <role name="LEIA Webmaster"/>
+      <role name="LEIA Product Owner"/>
+      <role name="LEIA Viewer"/>
+    </permission>
+
+  </permissions>
+
+</rolemap>

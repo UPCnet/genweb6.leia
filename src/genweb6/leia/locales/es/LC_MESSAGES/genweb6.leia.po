@@ -15,14 +15,14 @@ msgstr ""
 "Domain: genweb6.leia\n"
 "Language: es\n"
 
-msgid "Catàleg"
-msgstr "Catálogo"
+msgid "Catàleg IA"
+msgstr "Catálogo IA"
 
 msgid "Catàleg de recursos LEIA"
 msgstr "Catálogo de recursos LEIA"
 
-msgid "Recurs"
-msgstr "Recurso"
+msgid "Recurs IA"
+msgstr "Recurso IA"
 
 msgid "Recurs del catàleg LEIA"
 msgstr "Recurso del catálogo LEIA"
@@ -197,3 +197,100 @@ msgstr "Buscad por nombre o por nombre de usuario UPC (mínimo ${min} caracteres
 
 msgid "Trieu una opció"
 msgstr "Elegid una opción"
+
+msgid "Product Owner LEIA"
+msgstr "Product Owner LEIA"
+
+msgid "Webmaster LEIA"
+msgstr "Webmaster LEIA"
+
+msgid "Viewer LEIA"
+msgstr "Viewer LEIA"
+
+msgid "No s'ha trobat el recurs."
+msgstr "No se ha encontrado el recurso."
+
+msgid "No es pot fer aquest canvi d'estat."
+msgstr "No se puede hacer este cambio de estado."
+
+msgid "Cal indicar el motiu per retornar el recurs."
+msgstr "Hay que indicar el motivo para devolver el recurso."
+
+#. Default: "«${title}»: ara és «${state}»."
+msgid "leia_pendents_canviat"
+msgstr "«${title}»: ahora está «${state}»."
+
+msgid "Pendents d'aprovació"
+msgstr "Pendientes de aprobación"
+
+#. Default: "Recursos pendents d'aprovació: ${count}"
+msgid "leia_pendents_count"
+msgstr "Recursos pendientes de aprobación: ${count}"
+
+msgid "Cercar recurs pendent"
+msgstr "Buscar recurso pendiente"
+
+msgid "Cercar per codi, nom, catàleg o autor..."
+msgstr "Buscar por código, nombre, catálogo o autor..."
+
+msgid "Recursos pendents d'aprovació"
+msgstr "Recursos pendientes de aprobación"
+
+msgid "Autor"
+msgstr "Autor"
+
+msgid "Accions"
+msgstr "Acciones"
+
+msgid "Veure"
+msgstr "Ver"
+
+msgid "(s'obre en una pestanya nova)"
+msgstr "(se abre en una pestaña nueva)"
+
+msgid "Canviar l'estat"
+msgstr "Cambiar el estado"
+
+msgid "Motiu"
+msgstr "Motivo"
+
+msgid "Motiu (obligatori en retornar)"
+msgstr "Motivo (obligatorio al devolver)"
+
+msgid "Canvia l'estat"
+msgstr "Cambiar el estado"
+
+msgid "Cap recurs pendent coincideix amb la cerca."
+msgstr "Ningún recurso pendiente coincide con la búsqueda."
+
+msgid "No hi ha cap recurs pendent d'aprovació."
+msgstr "No hay ningún recurso pendiente de aprobación."
+
+#. Default: "Pendents d'aprovació: ${count}"
+msgid "leia_cataleg_pendents"
+msgstr "Pendientes de aprobación: ${count}"
+
+msgid "Només els meus"
+msgstr "Solo los míos"
+
+msgid "Estat de publicació"
+msgstr "Estado de publicación"
+
+msgid "Tots"
+msgstr "Todos"
+
+#. Default: "«${title}» (s'obre en una pestanya nova)"
+msgid "leia_pendents_veure_sr"
+msgstr "«${title}» (se abre en una pestaña nueva)"
+
+#. Default: "Canviar l'estat de «${title}»"
+msgid "leia_pendents_label_estat"
+msgstr "Cambiar el estado de «${title}»"
+
+#. Default: "Motiu per retornar «${title}»"
+msgid "leia_pendents_label_motiu"
+msgstr "Motivo para devolver «${title}»"
+
+#. Default: "de «${title}»"
+msgid "leia_pendents_boto_sr"
+msgstr "de «${title}»"

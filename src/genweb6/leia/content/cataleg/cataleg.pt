@@ -34,7 +34,9 @@
     <metal:block define-macro="content-core"
                  tal:define="recursos view/recursos;
                              intro view/intro;
-                             messages view/messages">
+                             messages view/messages;
+                             can_manage view/can_manage;
+                             pending_count view/pending_count">
 
       <div class="leia-intro" tal:condition="intro"
            tal:content="structure intro"></div>
@@ -51,6 +53,12 @@
           <p id="leia-cataleg-count" class="leia-cataleg__count"
              aria-live="polite" aria-atomic="true"
              tal:content="view/count_message">Mostrant els 10 casos d'ús...</p>
+          <a class="leia-cataleg__pendents" tal:condition="pending_count"
+             tal:attributes="href view/pendents_url">
+            <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+            <tal:n i18n:translate="leia_cataleg_pendents">Pendents d'aprovació:
+              <span i18n:name="count" tal:replace="pending_count">3</span></tal:n>
+          </a>
         </div>
 
         <div class="leia-cataleg__filters" tal:condition="recursos">
@@ -64,6 +72,27 @@
                    aria-controls="leia-cataleg-list"
                    placeholder="Cercar cas d'ús..."
                    i18n:attributes="placeholder" />
+          </div>
+
+          <div class="leia-manage-filters" tal:condition="can_manage">
+            <div class="form-check form-switch">
+              <input class="form-check-input leia-filter-mine" type="checkbox"
+                     role="switch" id="leia-filter-mine"
+                     aria-controls="leia-cataleg-list" />
+              <label class="form-check-label" for="leia-filter-mine"
+                     i18n:translate="">Només els meus</label>
+            </div>
+            <div class="leia-filter-state">
+              <label for="leia-filter-state" class="form-label"
+                     i18n:translate="">Estat de publicació</label>
+              <select class="form-select form-select-sm leia-filter-estat"
+                      id="leia-filter-state" aria-controls="leia-cataleg-list">
+                <option value="" i18n:translate="">Tots</option>
+                <option tal:repeat="state view/publication_states"
+                        tal:attributes="value state/id"
+                        tal:content="state/title">Esborrany</option>
+              </select>
+            </div>
           </div>
 
           <div class="leia-tags" role="group"
@@ -82,7 +111,9 @@
             aria-labelledby="leia-cataleg-title">
           <li class="leia-card" tal:repeat="recurs recursos"
               tal:attributes="data-tipus recurs/tipus;
-                              data-search recurs/search">
+                              data-search recurs/search;
+                              data-estat-publicacio recurs/review_state;
+                              data-mine python:recurs['mine'] and 'true' or 'false'">
             <div class="leia-card__body">
               <div class="leia-card__badges">
                 <div class="leia-card__badges-group">
@@ -92,6 +123,10 @@
                   <span class="leia-badge leia-badge--strong"
                         tal:condition="recurs/tipus_title"
                         tal:content="recurs/tipus_title">Xatbot</span>
+                  <span class="leia-badge leia-badge--publicacio"
+                        tal:condition="python:can_manage and recurs['review_state_title']"
+                        tal:attributes="class string:leia-badge leia-badge--publicacio leia-badge--${recurs/review_state}"
+                        tal:content="recurs/review_state_title">Esborrany</span>
                 </div>
                 <span class="leia-badge" tal:condition="recurs/risc"
                       i18n:translate="">Risc: <span i18n:name="risc" tal:replace="recurs/risc">Limitat</span></span>

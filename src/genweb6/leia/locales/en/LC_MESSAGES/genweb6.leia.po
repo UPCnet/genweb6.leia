@@ -15,14 +15,14 @@ msgstr ""
 "Domain: genweb6.leia\n"
 "Language: en\n"
 
-msgid "Catàleg"
-msgstr "Catalogue"
+msgid "Catàleg IA"
+msgstr "AI catalogue"
 
 msgid "Catàleg de recursos LEIA"
 msgstr "LEIA resources catalogue"
 
-msgid "Recurs"
-msgstr "Resource"
+msgid "Recurs IA"
+msgstr "AI resource"
 
 msgid "Recurs del catàleg LEIA"
 msgstr "LEIA catalogue resource"
@@ -197,3 +197,100 @@ msgstr "Search by name or UPC username (at least ${min} characters)."
 
 msgid "Trieu una opció"
 msgstr "Choose an option"
+
+msgid "Product Owner LEIA"
+msgstr "LEIA product owner"
+
+msgid "Webmaster LEIA"
+msgstr "LEIA webmaster"
+
+msgid "Viewer LEIA"
+msgstr "LEIA viewer"
+
+msgid "No s'ha trobat el recurs."
+msgstr "The resource was not found."
+
+msgid "No es pot fer aquest canvi d'estat."
+msgstr "This state change is not allowed."
+
+msgid "Cal indicar el motiu per retornar el recurs."
+msgstr "A reason is required to send the resource back."
+
+#. Default: "«${title}»: ara és «${state}»."
+msgid "leia_pendents_canviat"
+msgstr "“${title}” is now “${state}”."
+
+msgid "Pendents d'aprovació"
+msgstr "Pending approval"
+
+#. Default: "Recursos pendents d'aprovació: ${count}"
+msgid "leia_pendents_count"
+msgstr "Resources pending approval: ${count}"
+
+msgid "Cercar recurs pendent"
+msgstr "Search pending resource"
+
+msgid "Cercar per codi, nom, catàleg o autor..."
+msgstr "Search by code, name, catalogue or author..."
+
+msgid "Recursos pendents d'aprovació"
+msgstr "Resources pending approval"
+
+msgid "Autor"
+msgstr "Author"
+
+msgid "Accions"
+msgstr "Actions"
+
+msgid "Veure"
+msgstr "View"
+
+msgid "(s'obre en una pestanya nova)"
+msgstr "(opens in a new tab)"
+
+msgid "Canviar l'estat"
+msgstr "Change state"
+
+msgid "Motiu"
+msgstr "Reason"
+
+msgid "Motiu (obligatori en retornar)"
+msgstr "Reason (required when sending back)"
+
+msgid "Canvia l'estat"
+msgstr "Change state"
+
+msgid "Cap recurs pendent coincideix amb la cerca."
+msgstr "No pending resource matches the search."
+
+msgid "No hi ha cap recurs pendent d'aprovació."
+msgstr "There are no resources pending approval."
+
+#. Default: "Pendents d'aprovació: ${count}"
+msgid "leia_cataleg_pendents"
+msgstr "Pending approval: ${count}"
+
+msgid "Només els meus"
+msgstr "Only mine"
+
+msgid "Estat de publicació"
+msgstr "Publication state"
+
+msgid "Tots"
+msgstr "All"
+
+#. Default: "«${title}» (s'obre en una pestanya nova)"
+msgid "leia_pendents_veure_sr"
+msgstr "“${title}” (opens in a new tab)"
+
+#. Default: "Canviar l'estat de «${title}»"
+msgid "leia_pendents_label_estat"
+msgstr "Change the state of “${title}”"
+
+#. Default: "Motiu per retornar «${title}»"
+msgid "leia_pendents_label_motiu"
+msgstr "Reason for sending back “${title}”"
+
+#. Default: "de «${title}»"
+msgid "leia_pendents_boto_sr"
+msgstr "of “${title}”"

@@ -629,3 +629,120 @@ header:has(> .leia-hero) {
     transition: none;
   }
 }
+
+// Estat de publicació (només per a Product Owner i Webmaster LEIA). Colors amb
+// contrast AA per a text petit.
+.leia-badge--publicacio {
+  font-weight: 600;
+}
+
+.leia-badge--esborrany {
+  background: $leia-label-bg;
+  color: $leia-label-color;   // 9.9:1
+}
+
+.leia-badge--pending {
+  background: #fef3c7;
+  color: #92400e;             // 6.4:1
+}
+
+.leia-badge--intranet {
+  background: #ede9fe;
+  color: #5b21b6;             // 7.1:1
+}
+
+.leia-cataleg__pendents {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: $leia-link;
+
+  &:focus-visible {
+    @include leia-focus;
+  }
+}
+
+.leia-manage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+
+  .form-check {
+    margin: 0;
+  }
+
+  .leia-filter-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .form-label {
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+}
+
+// Pendents d'aprovació
+.leia-pendents {
+  font-family: 'Roboto', sans-serif;
+
+  &__count {
+    color: $leia-muted;
+    margin-bottom: 16px;
+  }
+
+  .leia-search {
+    margin-bottom: 24px;
+  }
+
+  &__codi {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  &__title {
+    font-weight: 500;
+  }
+
+  &__cataleg {
+    color: $leia-muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+
+    .form-select {
+      width: auto;
+    }
+  }
+
+  &__comment {
+    min-width: 220px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__empty {
+    color: $leia-muted;
+  }
+}

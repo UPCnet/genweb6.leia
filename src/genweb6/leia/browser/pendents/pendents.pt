@@ -1,0 +1,139 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="genweb6.leia">
+
+<head>
+  <metal:block fill-slot="top_slot"
+               tal:define="disable_column_one python:request.set('disable_plone.leftcolumn', 1);
+                           disable_column_two python:request.set('disable_plone.rightcolumn', 1);" />
+</head>
+
+<body>
+
+  <metal:title fill-slot="content-title">
+    <h1 class="documentFirstHeading" i18n:translate="">Pendents d'aprovació</h1>
+  </metal:title>
+
+  <metal:description fill-slot="content-description"></metal:description>
+
+  <metal:content-core fill-slot="content-core">
+    <metal:block define-macro="content-core"
+                 tal:define="pending view/pending;
+                             authenticator view/authenticator">
+
+      <section class="leia-pendents">
+
+        <p class="leia-pendents__count" id="leia-pendents-count"
+           aria-live="polite" aria-atomic="true">
+          <tal:n i18n:translate="leia_pendents_count">
+            Recursos pendents d'aprovació:
+            <span i18n:name="count" tal:replace="python:len(pending)">3</span>
+          </tal:n>
+        </p>
+
+        <div class="leia-search" tal:condition="pending">
+          <label for="leia-pendents-search" class="visually-hidden"
+                 i18n:translate="">Cercar recurs pendent</label>
+          <i class="bi bi-search leia-search__icon" aria-hidden="true"></i>
+          <input type="search" id="leia-pendents-search" class="leia-search__input"
+                 autocomplete="off"
+                 aria-controls="leia-pendents-table"
+                 placeholder="Cercar per codi, nom, catàleg o autor..."
+                 i18n:attributes="placeholder" />
+        </div>
+
+        <div class="table-responsive" tal:condition="pending">
+          <table class="table align-middle leia-pendents__table" id="leia-pendents-table">
+            <caption class="visually-hidden" i18n:translate="">Recursos pendents d'aprovació</caption>
+            <thead>
+              <tr>
+                <th scope="col" i18n:translate="">Codi</th>
+                <th scope="col" i18n:translate="">Nom</th>
+                <th scope="col" i18n:translate="">Autor</th>
+                <th scope="col" i18n:translate="">Accions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr tal:repeat="item pending"
+                  tal:attributes="data-search item/search">
+                <td class="leia-pendents__codi" tal:content="item/codi">2.3</td>
+                <td>
+                  <span class="leia-pendents__title" tal:content="item/title">Xatbot per PheDra</span>
+                  <a class="leia-pendents__cataleg d-block small"
+                     tal:attributes="href item/cataleg_url"
+                     tal:content="item/cataleg">Registre: Casos d'ús d'IA</a>
+                </td>
+                <td tal:content="item/autor">Ana Canales Martinez</td>
+                <td>
+                  <div class="leia-pendents__actions">
+                    <a class="btn btn-sm btn-outline-primary"
+                       target="_blank" rel="noopener"
+                       tal:attributes="href item/url">
+                      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                      <span i18n:translate="">Veure</span>
+                      <span class="visually-hidden">
+                        <tal:t i18n:translate="leia_pendents_veure_sr">«<span i18n:name="title" tal:replace="item/title" />» (s'obre en una pestanya nova)</tal:t>
+                      </span>
+                    </a>
+
+                    <form method="post" class="leia-pendents__form"
+                          tal:attributes="action view/url"
+                          tal:define="rid repeat/item/index">
+                      <span tal:replace="structure authenticator" />
+                      <input type="hidden" name="leia.uid" tal:attributes="value item/uid" />
+
+                      <label class="visually-hidden"
+                             tal:attributes="for string:leia-transition-${rid}"
+                             i18n:translate="leia_pendents_label_estat">Canviar l'estat de «<span i18n:name="title" tal:replace="item/title" />»</label>
+                      <select class="form-select form-select-sm leia-pendents__transition"
+                              name="leia.transition"
+                              tal:attributes="id string:leia-transition-${rid}">
+                        <option tal:repeat="t item/transitions"
+                                tal:attributes="value t/id"
+                                tal:content="t/title">Publica</option>
+                      </select>
+
+                      <div class="leia-pendents__comment">
+                        <label class="visually-hidden"
+                               tal:attributes="for string:leia-comment-${rid}"
+                               i18n:translate="leia_pendents_label_motiu">Motiu per retornar «<span i18n:name="title" tal:replace="item/title" />»</label>
+                        <input type="text" class="form-control form-control-sm"
+                               name="leia.comment"
+                               placeholder="Motiu (obligatori en retornar)"
+                               i18n:attributes="placeholder"
+                               tal:attributes="id string:leia-comment-${rid}" />
+                      </div>
+
+                      <button type="submit" class="btn btn-sm btn-primary">
+                        <span i18n:translate="">Canvia l'estat</span>
+                        <span class="visually-hidden">
+                          <tal:t i18n:translate="leia_pendents_boto_sr">de «<span i18n:name="title" tal:replace="item/title" />»</tal:t>
+                        </span>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="leia-pendents__empty" hidden="hidden" tal:condition="pending"
+           i18n:translate="">Cap recurs pendent coincideix amb la cerca.</p>
+
+        <p class="leia-pendents__empty" tal:condition="not:pending"
+           i18n:translate="">No hi ha cap recurs pendent d'aprovació.</p>
+
+      </section>
+
+      <script type="text/javascript" defer="defer"
+              tal:attributes="src string:${view/portal_url}/++theme++genweb6.leia/js/pendents.min.js"></script>
+
+    </metal:block>
+  </metal:content-core>
+
+</body>
+</html>

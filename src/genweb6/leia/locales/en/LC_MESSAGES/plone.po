@@ -1,0 +1,49 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Plone Team@UPCnet <plone.team@upcnet.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language-Code: en\n"
+"Language-Name: English\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: plone\n"
+"Language: en\n"
+
+msgid "Esborrany"
+msgstr "Draft"
+
+msgid "Pendent d'aprovació"
+msgstr "Pending approval"
+
+msgid "Publicat"
+msgstr "Published"
+
+msgid "Intranet"
+msgstr "Intranet"
+
+msgid "Envia a aprovació"
+msgstr "Submit for approval"
+
+msgid "Publica"
+msgstr "Publish"
+
+msgid "Publica a la intranet"
+msgstr "Publish to intranet"
+
+msgid "Retorna a esborrany"
+msgstr "Send back to draft"
+
+msgid "Retira"
+msgstr "Retract"
+
+msgid "LEIA: flux dels recursos"
+msgstr "LEIA: resources workflow"
+
+msgid "LEIA: flux dels catàlegs"
+msgstr "LEIA: catalogues workflow"

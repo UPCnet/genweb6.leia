@@ -2,7 +2,7 @@
 <object name="genweb6.leia.recurs" meta_type="Dexterity FTI" i18n:domain="genweb6.leia"
         xmlns:i18n="http://xml.zope.org/namespaces/i18n">
 
-  <property name="title" i18n:translate="">Recurs</property>
+  <property name="title" i18n:translate="">Recurs IA</property>
   <property name="description" i18n:translate="">Recurs del catàleg LEIA</property>
   <property name="icon_expr">string:cpu</property>
   <property name="allow_discussion">False</property>
@@ -10,7 +10,7 @@
 
   <property name="schema">genweb6.leia.content.recurs.recurs.IRecurs</property>
   <property name="klass">plone.dexterity.content.Item</property>
-  <property name="add_permission">cmf.AddPortalContent</property>
+  <property name="add_permission">genweb6.leia.AddRecurs</property>
   <property name="factory">genweb6.leia.recurs</property>
   <property name="link_target"></property>
   <property name="immediate_view">view</property>

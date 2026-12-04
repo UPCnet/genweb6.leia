@@ -8,12 +8,13 @@ from z3c.form.browser.select import SelectFieldWidget
 from zope import schema
 from zope.component import getUtility
 from zope.component import queryUtility
+from zope.event import notify
+from zope.lifecycleevent import ObjectModifiedEvent
 from zope.schema import getFieldNamesInOrder
 from zope.schema.interfaces import IVocabularyFactory
 
 from genweb6.leia import vocabularies
 from genweb6.leia.content.recurs.recurs import IRecurs
-from genweb6.leia.content.recurs.recurs import TINY_OPTIONS
 from genweb6.leia.tests.base import html
 from genweb6.leia.tests.base import LeiaIntegrationTestCase
 
@@ -95,12 +96,11 @@ class TestEsquema(LeiaIntegrationTestCase):
             self.assertEqual(field.default_mime_type, 'text/html', name)
             self.assertEqual(field.output_mime_type, 'text/x-html-safe', name)
 
-    def test_alcada_de_l_editor(self):
+    def test_alcada_de_l_editor_la_del_registre(self):
+        # Sense opcions pròpies: l'alçada és la de TinyMCE al registre
+        widgets = IRecurs.queryTaggedValue(WIDGETS_KEY) or {}
         for name in RICHTEXT_FIELDS:
-            self.assertEqual(
-                widget_params(name).params['pattern_options'], TINY_OPTIONS,
-                name)
-        self.assertEqual(TINY_OPTIONS, {'tiny': {'height': 300}})
+            self.assertNotIn(name, widgets, name)
 
 
 class TestVista(LeiaIntegrationTestCase):
@@ -203,13 +203,43 @@ class TestVista(LeiaIntegrationTestCase):
         self.assertEqual(self.rows(recurs)['responsable_tic']['value'],
                          ['baixa.ldap'])
 
-    def test_nom_resolt_des_de_l_ldap(self):
-        recurs = self.create_recurs(responsable_tic=['carlos.espadas'])
+    def test_nom_resolt_en_desar_no_en_mostrar(self):
         target = 'genweb6.leia.content.recurs.recurs.user_fullname'
         with mock.patch(target, return_value=u'Carles Espadas Ors') as fullname:
-            value = self.rows(recurs)['responsable_tic']['value']
-        self.assertEqual(value, [u'Carles Espadas Ors'])
+            recurs = self.create_recurs(responsable_tic=['carlos.espadas'])
         self.assertEqual(fullname.call_args[0][1], 'carlos.espadas')
+        self.assertEqual(recurs.noms_responsables,
+                         {'carlos.espadas': u'Carles Espadas Ors'})
+        # La fitxa no torna a cercar l'usuari
+        with mock.patch(target) as fullname:
+            value = self.rows(recurs)['responsable_tic']['value']
+            self.view(recurs)()
+        self.assertEqual(value, [u'Carles Espadas Ors'])
+        fullname.assert_not_called()
+
+    def test_en_modificar_nomes_es_cerquen_els_nous(self):
+        target = 'genweb6.leia.content.recurs.recurs.user_fullname'
+        with mock.patch(target, return_value=u'Carles Espadas Ors'):
+            recurs = self.create_recurs(responsable_tic=['carlos.espadas'])
+        recurs.responsable_funcional = ['nou.usuari']
+        with mock.patch(target, return_value=u'Usuari Nou') as fullname:
+            notify(ObjectModifiedEvent(recurs))
+        self.assertEqual([c[0][1] for c in fullname.call_args_list], ['nou.usuari'])
+        self.assertEqual(recurs.noms_responsables,
+                         {'carlos.espadas': u'Carles Espadas Ors',
+                          'nou.usuari': u'Usuari Nou'})
+        # Els que es treuen del camp també surten dels noms
+        recurs.responsable_tic = []
+        with mock.patch(target) as fullname:
+            notify(ObjectModifiedEvent(recurs))
+        fullname.assert_not_called()
+        self.assertEqual(recurs.noms_responsables, {'nou.usuari': u'Usuari Nou'})
+
+    def test_sense_noms_desats_mostra_l_id(self):
+        recurs = self.create_recurs(responsable_tic=['nuria.cuesta'])
+        del recurs.noms_responsables  # recurs anterior a desar els noms
+        self.assertEqual(self.rows(recurs)['responsable_tic']['value'],
+                         ['nuria.cuesta'])
 
     def test_camps_buits_no_es_mostren(self):
         recurs = self.create_recurs(acces=html(u'  '))

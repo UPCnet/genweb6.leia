@@ -1,0 +1,35 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  i18n_domain="genweb6.leia">
+
+  <!-- Roles a qui es donen: profiles/default/rolemap.xml -->
+
+  <permission
+    id="genweb6.leia.AddCataleg"
+    title="genweb6.leia: Add Cataleg"
+    />
+
+  <permission
+    id="genweb6.leia.AddRecurs"
+    title="genweb6.leia: Add Recurs"
+    />
+
+  <!-- Aprovar recursos i veure la pantalla de pendents -->
+  <permission
+    id="genweb6.leia.Review"
+    title="genweb6.leia: Review"
+    />
+
+  <!-- Donar els rols LEIA des de la pestanya Compartir -->
+  <permission
+    id="genweb6.leia.DelegateRoles"
+    title="genweb6.leia: Delegate roles"
+    />
+
+  <!-- Veure els camps no públics del recurs (CAMPS_RESTRINGITS) -->
+  <permission
+    id="genweb6.leia.ViewRestrictedFields"
+    title="genweb6.leia: View restricted fields"
+    />
+
+</configure>

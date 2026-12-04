@@ -13,4 +13,13 @@
       profile="genweb6.leia:default"
       />
 
+  <genericsetup:upgradeStep
+      title="Fluxos de publicació LEIA"
+      description="Rols LEIA, permisos propis i fluxos de publicació. Els continguts existents passen a Publicat."
+      source="1000"
+      destination="1001"
+      handler="genweb6.leia.upgrades.to_1001"
+      profile="genweb6.leia:default"
+      />
+
 </configure>

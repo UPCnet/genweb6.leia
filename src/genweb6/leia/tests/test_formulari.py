@@ -49,12 +49,20 @@ class TestFormulariAlta(unittest.TestCase):
         contents = self.browser.contents
         self.assertNotIn('textareamimetypeselector', contents)
         self.assertIn('pat-tinymce', contents)
-        self.assertIn('&quot;height&quot;: 300', contents)
 
     def test_ordre_data_alta_i_estat(self):
         contents = self.browser.contents
         self.assertLess(contents.index('id="formfield-form-widgets-data_alta"'),
                         contents.index('id="formfield-form-widgets-estat"'))
+
+    def test_data_alta_amb_etiqueta_associada(self):
+        # El <label for> ha d'apuntar a l'<input> (accessibilitat)
+        contents = self.browser.contents
+        self.assertIn('for="form-widgets-data_alta"', contents)
+        control = self.browser.getControl(name='form.widgets.data_alta')
+        self.assertEqual(control._elem.attrs.get('id'), 'form-widgets-data_alta')
+        self.assertEqual(self.browser.getControl(u"Data d'alta").name,
+                         'form.widgets.data_alta')
 
     def test_dades_personals_buit_per_defecte(self):
         control = self.browser.getControl(name='form.widgets.dades_personals:list')

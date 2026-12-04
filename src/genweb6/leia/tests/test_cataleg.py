@@ -4,9 +4,14 @@ from DateTime import DateTime
 from plone.dexterity.interfaces import IDexterityFTI
 from zope.component import queryUtility
 
+from plone.app.testing import login
+from plone.app.testing import logout
+from plone.app.testing import TEST_USER_NAME
+
 from genweb6.leia.content.cataleg.cataleg import html_to_text
 from genweb6.leia.tests.base import html
 from genweb6.leia.tests.base import LeiaIntegrationTestCase
+from genweb6.leia.tests.test_workflow import LeiaWorkflowTestCase
 
 from unittest import mock
 
@@ -34,6 +39,11 @@ class TestCataleg(LeiaIntegrationTestCase):
         self.assertEqual(fti.allowed_content_types, ('genweb6.leia.recurs',))
         recurs_fti = queryUtility(IDexterityFTI, name='genweb6.leia.recurs')
         self.assertFalse(recurs_fti.global_allow)
+
+    def test_noms_visibles_dels_tipus(self):
+        types = self.portal.portal_types
+        self.assertEqual(types['genweb6.leia.cataleg'].title, u'Catàleg IA')
+        self.assertEqual(types['genweb6.leia.recurs'].title, u'Recurs IA')
 
     def test_recursos_en_ordre_de_la_carpeta(self):
         self.create_recurs('b', codi=u'2.2', title=u'Segon')
@@ -119,3 +129,76 @@ class TestCataleg(LeiaIntegrationTestCase):
         output = self.view()()
         self.assertNotIn(u'id="leia-cataleg-list"', output)
         self.assertNotIn(u'id="leia-search-input"', output)
+
+
+class TestCatalegGestio(LeiaWorkflowTestCase):
+    """Estat de publicació i filtres per a Product Owner i Webmaster LEIA (D6)."""
+
+    def setUp(self):
+        super(TestCatalegGestio, self).setUp()
+        self.meu = self.recurs_de('editor', 'meu')
+        self.do('editor', self.meu, 'submit')
+        self.public = self.recurs_de('editor2', 'public')
+        self.do('editor2', self.public, 'submit')
+        self.do('webmaster', self.public, 'publish')
+
+    def view(self, userid):
+        self.as_user(userid)
+        return self.cataleg.restrictedTraverse('@@view')
+
+    def tearDown(self):
+        login(self.portal, TEST_USER_NAME)
+
+    def test_qui_gestiona(self):
+        self.assertTrue(self.view('editor').can_manage())
+        self.assertTrue(self.view('webmaster').can_manage())
+        self.assertFalse(self.view('usuari').can_manage())
+        logout()
+        self.assertFalse(self.cataleg.restrictedTraverse('@@view').can_manage())
+
+    def test_el_public_nomes_veu_els_publicats(self):
+        logout()
+        recursos = self.cataleg.restrictedTraverse('@@view').recursos()
+        self.assertEqual([r['title'] for r in recursos], [u'Recurs de editor2'])
+        self.assertFalse(recursos[0]['mine'])
+
+    def test_l_editor_veu_els_seus_esborranys(self):
+        recursos = {r['title']: r for r in self.view('editor').recursos()}
+        self.assertEqual(sorted(recursos), [u'Recurs de editor', u'Recurs de editor2'])
+        meu = recursos[u'Recurs de editor']
+        self.assertTrue(meu['mine'])
+        self.assertEqual(meu['review_state'], 'pending')
+        self.assertEqual(meu['review_state_title'], u"Pendent d'aprovació")
+        public = recursos[u'Recurs de editor2']
+        self.assertFalse(public['mine'])
+        self.assertEqual(public['review_state_title'], u'')  # públic: sense etiqueta
+
+    def test_estats_del_filtre(self):
+        self.assertEqual(
+            [(s['id'], s['title']) for s in self.view('editor').publication_states()],
+            [('esborrany', u'Esborrany'), ('pending', u"Pendent d'aprovació"),
+             ('published', u'Publicat'), ('intranet', u'Intranet')])
+
+    def test_render_per_a_l_editor(self):
+        output = self.view('editor')()
+        self.assertIn(u'id="leia-filter-mine"', output)
+        self.assertIn(u'id="leia-filter-state"', output)
+        self.assertIn(u'leia-badge--pending', output)
+        self.assertIn(u'data-mine="true"', output)
+        self.assertIn(u'data-estat-publicacio="pending"', output)
+        self.assertNotIn(u'leia-cataleg__pendents', output)  # no aprova
+
+    def test_render_public_sense_res_de_gestio(self):
+        logout()
+        output = self.cataleg.restrictedTraverse('@@view')()
+        self.assertNotIn(u'leia-filter-mine', output)
+        self.assertNotIn(u'leia-badge--publicacio', output)
+        self.assertNotIn(u'leia-cataleg__pendents', output)
+
+    def test_enllac_a_pendents_per_a_qui_aprova(self):
+        view = self.view('webmaster')
+        self.assertEqual(view.pending_count(), 1)
+        self.assertEqual(view.pendents_url(),
+                         self.portal.absolute_url() + '/@@leia-pendents')
+        self.assertIn(u'leia-cataleg__pendents', view())
+        self.assertEqual(self.view('editor').pending_count(), 0)

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object xmlns:i18n="http://xml.zope.org/namespaces/i18n" name="portal_actions" meta_type="Plone Actions Tool">
+
+  <object name="user" meta_type="CMF Action Category">
+
+    <!-- Només per a qui pot aprovar en algun catàleg (rol de portal o de
+         catàleg): ho decideix @@leia-pendents/available. -->
+    <object name="leia-pendents" meta_type="CMF Action" i18n:domain="genweb6.leia">
+      <property name="title" i18n:translate="">Pendents d'aprovació</property>
+      <property name="description" i18n:translate="" />
+      <property name="url_expr">string:${object/@@plone_portal_state/navigation_root_url}/@@leia-pendents</property>
+      <property name="link_target" />
+      <property name="icon_expr">string:plone-flow</property>
+      <property name="available_expr">python:member is not None and object.restrictedTraverse('@@plone_portal_state').navigation_root().restrictedTraverse('@@leia-pendents').available()</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+
+  </object>
+
+</object>

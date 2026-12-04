@@ -22,7 +22,9 @@ class HiddenProfiles(object):
 
 def post_install(context):
     """Post install script"""
-    # Do something at the end of the installation of this package.
+    # Catàlegs i recursos creats abans dels fluxos LEIA: es publiquen.
+    from genweb6.leia.workflow import publish_existing
+    publish_existing(api.portal.get())
 
 
 def uninstall(context):

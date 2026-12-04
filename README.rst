@@ -64,6 +64,10 @@ user search against LDAP-shaped records.
 - ``test_recurs.py``: Recurs schema, widgets and view.
 - ``test_cataleg.py``: Catàleg view.
 - ``test_formulari.py``: add form with a browser (z3c.form).
+- ``test_workflow.py``: LEIA roles, permissions and publication workflows.
+- ``test_pendents.py``: "Pendents d'aprovació" screen (``@@leia-pendents``).
+- ``test_upgrades.py``: migration of existing content to the workflows.
+- ``test_camps_restringits.py``: LEIA Viewer role and non-public fields.
 
 Every change to the package comes with its tests.
 

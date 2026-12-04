@@ -12,13 +12,13 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: genweb6.leia\n"
 
-msgid "Catàleg"
+msgid "Catàleg IA"
 msgstr ""
 
 msgid "Catàleg de recursos LEIA"
 msgstr ""
 
-msgid "Recurs"
+msgid "Recurs IA"
 msgstr ""
 
 msgid "Recurs del catàleg LEIA"
@@ -193,4 +193,101 @@ msgid "Cerqueu per nom o per nom d'usuari UPC (mínim ${min} caràcters)."
 msgstr ""
 
 msgid "Trieu una opció"
+msgstr ""
+
+msgid "Product Owner LEIA"
+msgstr ""
+
+msgid "Webmaster LEIA"
+msgstr ""
+
+msgid "Viewer LEIA"
+msgstr ""
+
+msgid "No s'ha trobat el recurs."
+msgstr ""
+
+msgid "No es pot fer aquest canvi d'estat."
+msgstr ""
+
+msgid "Cal indicar el motiu per retornar el recurs."
+msgstr ""
+
+#. Default: "«${title}»: ara és «${state}»."
+msgid "leia_pendents_canviat"
+msgstr ""
+
+msgid "Pendents d'aprovació"
+msgstr ""
+
+#. Default: "Recursos pendents d'aprovació: ${count}"
+msgid "leia_pendents_count"
+msgstr ""
+
+msgid "Cercar recurs pendent"
+msgstr ""
+
+msgid "Cercar per codi, nom, catàleg o autor..."
+msgstr ""
+
+msgid "Recursos pendents d'aprovació"
+msgstr ""
+
+msgid "Autor"
+msgstr ""
+
+msgid "Accions"
+msgstr ""
+
+msgid "Veure"
+msgstr ""
+
+msgid "(s'obre en una pestanya nova)"
+msgstr ""
+
+msgid "Canviar l'estat"
+msgstr ""
+
+msgid "Motiu"
+msgstr ""
+
+msgid "Motiu (obligatori en retornar)"
+msgstr ""
+
+msgid "Canvia l'estat"
+msgstr ""
+
+msgid "Cap recurs pendent coincideix amb la cerca."
+msgstr ""
+
+msgid "No hi ha cap recurs pendent d'aprovació."
+msgstr ""
+
+#. Default: "Pendents d'aprovació: ${count}"
+msgid "leia_cataleg_pendents"
+msgstr ""
+
+msgid "Només els meus"
+msgstr ""
+
+msgid "Estat de publicació"
+msgstr ""
+
+msgid "Tots"
+msgstr ""
+
+#. Default: "«${title}» (s'obre en una pestanya nova)"
+msgid "leia_pendents_veure_sr"
+msgstr ""
+
+#. Default: "Canviar l'estat de «${title}»"
+msgid "leia_pendents_label_estat"
+msgstr ""
+
+#. Default: "Motiu per retornar «${title}»"
+msgid "leia_pendents_label_motiu"
+msgstr ""
+
+#. Default: "de «${title}»"
+msgid "leia_pendents_boto_sr"
 msgstr ""

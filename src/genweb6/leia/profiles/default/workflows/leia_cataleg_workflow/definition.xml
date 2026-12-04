@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generat a partir de genweb_review (genweb6.core). Vegeu
+     docs/plan-flujo-publicacion-roles.md, apartats 3 i 4. -->
+<!-- "Delete objects" inclou LEIA Product Owner: per esborrar un recurs, Plone també
+     demana aquest permís al contenidor. Qui pot esborrar cada recurs ho decideix
+     el flux del recurs (l'autor, només en esborrany). -->
+<dc-workflow xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+             workflow_id="leia_cataleg_workflow"
+             title="LEIA: flux dels catàlegs"
+             description="Els Webmaster LEIA publiquen els catàlegs directament, sense aprovació."
+             state_variable="review_state"
+             initial_state="esborrany"
+             manager_bypass="False"
+             i18n:domain="plone"
+             i18n:attributes="title; description">
+
+    <permission>Access contents information</permission>
+    <permission>View</permission>
+    <permission>Modify portal content</permission>
+    <permission>Delete objects</permission>
+
+    <state state_id="esborrany" title="Esborrany" i18n:attributes="title">
+        <description i18n:translate="">Només el veuen el seu autor i els Webmaster LEIA.</description>
+        <exit-transition transition_id="publish" />
+        <exit-transition transition_id="publishtointranet" />
+        <permission-map name="Access contents information" acquired="False">
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="View" acquired="False">
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Modify portal content" acquired="False">
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Delete objects" acquired="False">
+            <permission-role>LEIA Product Owner</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+    </state>
+
+    <state state_id="published" title="Publicat" i18n:attributes="title">
+        <description i18n:translate="">El veu tothom.</description>
+        <exit-transition transition_id="publishtointranet" />
+        <exit-transition transition_id="retract" />
+        <permission-map name="Access contents information" acquired="False">
+            <permission-role>Anonymous</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="View" acquired="False">
+            <permission-role>Anonymous</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Modify portal content" acquired="False">
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Delete objects" acquired="False">
+            <permission-role>LEIA Product Owner</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+    </state>
+
+    <state state_id="intranet" title="Intranet" i18n:attributes="title">
+        <description i18n:translate="">Només el veuen els usuaris UPC identificats, encara que contingui recursos publicats.</description>
+        <exit-transition transition_id="publish" />
+        <exit-transition transition_id="retract" />
+        <permission-map name="Access contents information" acquired="False">
+            <permission-role>Authenticated</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="View" acquired="False">
+            <permission-role>Authenticated</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Owner</permission-role>
+            <permission-role>Reader</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Modify portal content" acquired="False">
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+        <permission-map name="Delete objects" acquired="False">
+            <permission-role>LEIA Product Owner</permission-role>
+            <permission-role>LEIA Webmaster</permission-role>
+            <permission-role>Manager</permission-role>
+            <permission-role>Site Administrator</permission-role>
+            <permission-role>WebMaster</permission-role>
+        </permission-map>
+    </state>
+
+
+    <transition transition_id="publish" title="Publica" new_state="published"
+                trigger="USER" before_script="" after_script=""
+                i18n:attributes="title">
+        <description i18n:translate="">Fa visible el catàleg a tothom.</description>
+        <action url="%(content_url)s/content_status_modify?workflow_action=publish"
+                category="workflow" icon="" i18n:translate="">Publica</action>
+        <guard>
+            <guard-role>Manager</guard-role>
+            <guard-role>Site Administrator</guard-role>
+            <guard-role>WebMaster</guard-role>
+            <guard-role>LEIA Webmaster</guard-role>
+        </guard>
+    </transition>
+
+    <transition transition_id="publishtointranet" title="Publica a la intranet" new_state="intranet"
+                trigger="USER" before_script="" after_script=""
+                i18n:attributes="title">
+        <description i18n:translate="">Fa visible el catàleg només als usuaris UPC identificats.</description>
+        <action url="%(content_url)s/content_status_modify?workflow_action=publishtointranet"
+                category="workflow" icon="" i18n:translate="">Publica a la intranet</action>
+        <guard>
+            <guard-role>Manager</guard-role>
+            <guard-role>Site Administrator</guard-role>
+            <guard-role>WebMaster</guard-role>
+            <guard-role>LEIA Webmaster</guard-role>
+        </guard>
+    </transition>
+
+    <transition transition_id="retract" title="Retira" new_state="esborrany"
+                trigger="USER" before_script="" after_script=""
+                i18n:attributes="title">
+        <description i18n:translate="">Torna el catàleg a esborrany.</description>
+        <action url="%(content_url)s/content_status_modify?workflow_action=retract"
+                category="workflow" icon="" i18n:translate="">Retira</action>
+        <guard>
+            <guard-role>Manager</guard-role>
+            <guard-role>Site Administrator</guard-role>
+            <guard-role>WebMaster</guard-role>
+            <guard-role>LEIA Webmaster</guard-role>
+        </guard>
+    </transition>
+
+
+    <variable variable_id="action" for_catalog="False" for_status="True" update_always="True">
+        <description>L'última transició</description>
+        <default><expression>transition/getId|nothing</expression></default>
+        <guard />
+    </variable>
+
+    <variable variable_id="actor" for_catalog="False" for_status="True" update_always="True">
+        <description>Qui ha fet l'última transició</description>
+        <default><expression>user/getId</expression></default>
+        <guard />
+    </variable>
+
+    <variable variable_id="comments" for_catalog="False" for_status="True" update_always="True">
+        <description>Comentari de l'última transició (p. ex. el motiu en retornar)</description>
+        <default><expression>python:state_change.kwargs.get('comment', '')</expression></default>
+        <guard />
+    </variable>
+
+    <variable variable_id="review_history" for_catalog="False" for_status="False" update_always="False">
+        <description>Historial del flux</description>
+        <default><expression>state_change/getHistory</expression></default>
+        <guard>
+            <guard-permission>Request review</guard-permission>
+            <guard-permission>Review portal content</guard-permission>
+        </guard>
+    </variable>
+
+    <variable variable_id="time" for_catalog="False" for_status="True" update_always="True">
+        <description>Data de l'última transició</description>
+        <default><expression>state_change/getDateTime</expression></default>
+        <guard />
+    </variable>
+</dc-workflow>

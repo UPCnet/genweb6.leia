@@ -7,7 +7,23 @@
 
   <i18n:registerTranslations directory="locales" />
 
+  <include file="permissions.zcml" />
   <include file="vocabularies.zcml" />
+
+  <utility
+    name="LEIA Product Owner"
+    factory=".localroles.ProductOwnerRole"
+    />
+
+  <utility
+    name="LEIA Webmaster"
+    factory=".localroles.WebmasterRole"
+    />
+
+  <utility
+    name="LEIA Viewer"
+    factory=".localroles.ViewerRole"
+    />
 
   <include package=".browser" />
   <include package=".content" />

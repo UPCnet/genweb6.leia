@@ -10,6 +10,9 @@ from zope.i18n import translate
 from zope.schema.interfaces import IVocabularyFactory
 
 from genweb6.leia import _
+from genweb6.leia.content.recurs.recurs import camp_visible
+from genweb6.leia.permissions import ADD_RECURS
+from genweb6.leia.permissions import REVIEW
 
 import re
 
@@ -55,6 +58,7 @@ class View(BrowserView):
         # generada i super() falla quan plone.reload recarrega aquest mòdul.
         BrowserView.__init__(self, context, request)
         self._recursos = None
+        self._can_manage = None
 
     def _vocabulary(self, name):
         return getUtility(IVocabularyFactory, name)(self.context)
@@ -88,20 +92,28 @@ class View(BrowserView):
             portal_type='genweb6.leia.recurs',
             sort_on='getObjPositionInParent',
         )
+        userid = self._userid()
         result = []
         for brain in brains:
             obj = brain.getObject()
+            state = brain.review_state
+            camp = self._camp(obj)
             item = {
                 'url': brain.getURL(),
-                'codi': obj.codi or u'',
+                'codi': camp('codi', obj.codi or u''),
                 'title': obj.title,
-                'estat': self._term_title(estats, obj.estat),
-                'tipus': obj.tipus or u'',
-                'tipus_title': self._term_title(tipus, obj.tipus),
-                'risc': self._term_title(riscs, obj.nivell_risc),
-                'descripcio': html_to_text(obj.descripcio),
-                'unitat': html_to_text(obj.unitat_funcional),
+                'estat': camp('estat', self._term_title(estats, obj.estat)),
+                'tipus': camp('tipus', obj.tipus or u''),
+                'tipus_title': camp('tipus', self._term_title(tipus, obj.tipus)),
+                'risc': camp('nivell_risc', self._term_title(riscs, obj.nivell_risc)),
+                'descripcio': camp('descripcio', html_to_text(obj.descripcio)),
+                'unitat': camp('unitat_funcional', html_to_text(obj.unitat_funcional)),
                 'modified': brain.modified,
+                'review_state': state,
+                # Etiqueta només per als que no són públics (i si es gestiona)
+                'review_state_title': (self._state_title(state)
+                                       if state != 'published' else u''),
+                'mine': bool(userid) and obj.Creator() == userid,
             }
             item['search'] = u' '.join([
                 item['codi'], item['title'], item['estat'], item['tipus_title'],
@@ -110,6 +122,52 @@ class View(BrowserView):
             result.append(item)
         self._recursos = result
         return result
+
+    def _camp(self, obj):
+        """camp(name, value): el valor, o buit si és un camp no públic que
+        l'usuari no pot veure (tampoc entra al text del cercador)."""
+        def camp(name, value):
+            return value if camp_visible(obj, name) else u''
+        return camp
+
+    def _userid(self):
+        if api.user.is_anonymous():
+            return None
+        return api.user.get_current().getId()
+
+    def _state_title(self, state):
+        wf_tool = api.portal.get_tool('portal_workflow')
+        title = wf_tool.getTitleForStateOnType(state, 'genweb6.leia.recurs')
+        return translate(title, domain='plone', context=self.request)
+
+    def can_manage(self):
+        """Product Owner o Webmaster LEIA en aquest catàleg: veuen l'estat de
+        publicació i els filtres per estat i "Només els meus"."""
+        if self._can_manage is None:
+            self._can_manage = (
+                not api.user.is_anonymous()
+                and api.user.has_permission(ADD_RECURS, obj=self.context))
+        return self._can_manage
+
+    def publication_states(self):
+        """Opcions del filtre per estat de publicació."""
+        wf = api.portal.get_tool('portal_workflow').getWorkflowById(
+            'leia_recurs_workflow')
+        return [{'id': state_id,
+                 'title': translate(wf.states[state_id].title, domain='plone',
+                                    context=self.request)}
+                for state_id in ('esborrany', 'pending', 'published', 'intranet')]
+
+    def pending_count(self):
+        """Pendents d'aquest catàleg, només per a qui els pot aprovar."""
+        if api.user.is_anonymous() or not api.user.has_permission(
+                REVIEW, obj=self.context):
+            return 0
+        return len([r for r in self.recursos() if r['review_state'] == 'pending'])
+
+    def pendents_url(self):
+        portal_state = self.context.restrictedTraverse('@@plone_portal_state')
+        return portal_state.navigation_root_url() + '/@@leia-pendents'
 
     def tags(self):
         """Etiquetes de filtre: els termes del vocabulari de tipus."""
