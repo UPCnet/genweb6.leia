@@ -2,11 +2,27 @@ Changelog
 =========
 
 
-1.1 (unreleased)
+1.1 (2026-12-14)
 ----------------
 
-- Nothing changed yet.
-
+* [ADD] Recurs: campos nuevos, campos restringidos a los roles LEIA y filtro por ámbito [Iago López]
+  - Campos nuevos: àmbit d'aplicació, URL d'accés y supervisió humana
+  (públicos); origen + proveïdor, data de darrera / propera auditoria y
+  referència RAT / EIPD (restringidos). La referencia RAT es obligatoria
+  si s'inclouen dades personals (error en el propio campo). La URL solo
+  admite http/https.
+  - CAMPS_RESTRINGITS: codi, estat, model_infraestructura, unitat_funcional,
+  responsables, acces, integracions y avaluacio_riscos solo los ven
+  Product Owner, Webmaster y Viewer LEIA (y Manager).
+  - Ficha pública: la etiqueta es "Data d'alta" cuando el estado no se ve.
+  - Catálogo: segunda fila de etiquetas para filtrar por ámbito; se quitan
+  los filtros "Només els meus" y "Estat de publicació".
+  - Regenerados cataleg.min.js y theme-leia.min.css; traducciones ca/es/en
+  y tests.
+* [FIX] Roles LEIA en Compartir solo visibles con el paquete instalado [Iago López]
+  Las utilidades ISharingPageRole son globales (ZCML) y salían en la pestaña
+  Compartir de cualquier site. required_interface depende ahora de la
+  browserlayer IGenweb6LeiaLayer. Tests en test_sharing.py.
 
 1.0 (2026-12-04)
 ----------------
