@@ -270,15 +270,6 @@ msgstr "No hi ha cap recurs pendent d'aprovació."
 msgid "leia_cataleg_pendents"
 msgstr "Pendents d'aprovació: ${count}"
 
-msgid "Només els meus"
-msgstr "Només els meus"
-
-msgid "Estat de publicació"
-msgstr "Estat de publicació"
-
-msgid "Tots"
-msgstr "Tots"
-
 #. Default: "«${title}» (s'obre en una pestanya nova)"
 msgid "leia_pendents_veure_sr"
 msgstr "«${title}» (s'obre en una pestanya nova)"
@@ -294,3 +285,79 @@ msgstr "Motiu per retornar «${title}»"
 #. Default: "de «${title}»"
 msgid "leia_pendents_boto_sr"
 msgstr "de «${title}»"
+
+msgid "Àmbit d'aplicació"
+msgstr "Àmbit d'aplicació"
+
+msgid "Filtrar per àmbit d'aplicació"
+msgstr "Filtrar per àmbit d'aplicació"
+
+msgid "Docència"
+msgstr "Docència"
+
+msgid "Recerca"
+msgstr "Recerca"
+
+msgid "Gestió / Administració"
+msgstr "Gestió / Administració"
+
+msgid "Atenció a l'estudiantat"
+msgstr "Atenció a l'estudiantat"
+
+msgid "URL d'accés"
+msgstr "URL d'accés"
+
+msgid "Enllaç directe a l'eina o a la pàgina on s'allotja el recurs."
+msgstr "Enllaç directe a l'eina o a la pàgina on s'allotja el recurs."
+
+msgid "Cal una adreça web que comenci per http:// o https://."
+msgstr "Cal una adreça web que comenci per http:// o https://."
+
+msgid "Referència RAT / EIPD"
+msgstr "Referència RAT / EIPD"
+
+msgid "Codi del Registre d'Activitats de Tractament (i de l'Avaluació d'Impacte, si escau). Obligatori si s'inclouen dades personals."
+msgstr "Codi del Registre d'Activitats de Tractament (i de l'Avaluació d'Impacte, si escau). Obligatori si s'inclouen dades personals."
+
+msgid "Cal indicar la referència RAT / EIPD si s'inclouen dades personals."
+msgstr "Cal indicar la referència RAT / EIPD si s'inclouen dades personals."
+
+msgid "Origen"
+msgstr "Origen"
+
+msgid "Proveïdor"
+msgstr "Proveïdor"
+
+msgid "Origen / Proveïdor"
+msgstr "Origen / Proveïdor"
+
+msgid "Empresa o projecte que proporciona la solució, si no és un desenvolupament intern."
+msgstr "Empresa o projecte que proporciona la solució, si no és un desenvolupament intern."
+
+msgid "Desenvolupament intern (UPC)"
+msgstr "Desenvolupament intern (UPC)"
+
+msgid "Programari lliure"
+msgstr "Programari lliure"
+
+msgid "Contractat a un tercer"
+msgstr "Contractat a un tercer"
+
+msgid "Supervisió humana"
+msgstr "Supervisió humana"
+
+msgid "Data de darrera auditoria"
+msgstr "Data de darrera auditoria"
+
+msgid "Última revisió ètica, tècnica o legal."
+msgstr "Última revisió ètica, tècnica o legal."
+
+msgid "Data prevista de la propera auditoria"
+msgstr "Data prevista de la propera auditoria"
+
+msgid "Auditoria"
+msgstr "Auditoria"
+
+#. Default: "Propera: ${data}"
+msgid "leia_propera_auditoria"
+msgstr "Propera: ${data}"

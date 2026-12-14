@@ -38,6 +38,19 @@ class TestVocabularisFixos(LeiaIntegrationTestCase):
             tokens(self.vocabulary('genweb6.leia.vocabularies.nivells_risc')),
             ['per_determinar', 'minim', 'limitat', 'alt', 'inacceptable'])
 
+    def test_ambits(self):
+        vocabulary = self.vocabulary('genweb6.leia.vocabularies.ambits')
+        self.assertEqual(tokens(vocabulary),
+                         ['docencia', 'recerca', 'gestio', 'atencio_estudiantat'])
+        self.assertEqual(vocabulary.getTerm('gestio').title,
+                         u'Gestió / Administració')
+
+    def test_origens(self):
+        vocabulary = self.vocabulary('genweb6.leia.vocabularies.origens')
+        self.assertEqual(tokens(vocabulary), ['intern', 'lliure', 'tercer'])
+        self.assertEqual(vocabulary.getTerm('tercer').title,
+                         u'Contractat a un tercer')
+
     def test_si_no(self):
         vocabulary = self.vocabulary('genweb6.leia.vocabularies.si_no')
         self.assertEqual(tokens(vocabulary), ['si', 'no'])

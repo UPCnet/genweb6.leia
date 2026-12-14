@@ -34,7 +34,15 @@
       <dl class="leia-fitxa">
 
         <div class="leia-fitxa__row" tal:condition="python:data_alta or estat">
-          <dt class="leia-fitxa__label" i18n:translate="">Data d'alta / Estat</dt>
+          <!-- L'estat és restringit: l'etiqueta diu només el que es mostra -->
+          <dt class="leia-fitxa__label">
+            <tal:both tal:condition="python:data_alta and estat"
+                      i18n:translate="">Data d'alta / Estat</tal:both>
+            <tal:data tal:condition="python:data_alta and not estat"
+                      i18n:translate="">Data d'alta</tal:data>
+            <tal:estat tal:condition="python:estat and not data_alta"
+                       i18n:translate="">Estat</tal:estat>
+          </dt>
           <dd class="leia-fitxa__value">
             <time tal:condition="data_alta"
                   tal:attributes="datetime view/data_alta_iso"
@@ -60,6 +68,10 @@
               tal:content="structure row/value"></dd>
           <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'text'"
               tal:content="row/value"></dd>
+          <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'url'">
+            <a class="leia-fitxa__link" tal:attributes="href row/value"
+               tal:content="row/value">https://example.upc.edu</a>
+          </dd>
           <dd class="leia-fitxa__value" tal:condition="python:row['kind'] == 'persones'">
             <ul class="leia-fitxa__persones">
               <li tal:repeat="persona row/value"

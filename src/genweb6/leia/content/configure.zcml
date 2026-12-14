@@ -21,6 +21,9 @@
     template="recurs/recurs.pt"
     />
 
+  <!-- Referència RAT / EIPD obligatòria si s'inclouen dades personals -->
+  <adapter factory=".recurs.recurs.ReferenciaRatValidator" />
+
   <!-- Noms dels responsables: es resolen en desar, no en mostrar la fitxa -->
   <subscriber
     for=".recurs.recurs.IRecurs

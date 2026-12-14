@@ -74,36 +74,28 @@
                    i18n:attributes="placeholder" />
           </div>
 
-          <div class="leia-manage-filters" tal:condition="can_manage">
-            <div class="form-check form-switch">
-              <input class="form-check-input leia-filter-mine" type="checkbox"
-                     role="switch" id="leia-filter-mine"
-                     aria-controls="leia-cataleg-list" />
-              <label class="form-check-label" for="leia-filter-mine"
-                     i18n:translate="">Només els meus</label>
-            </div>
-            <div class="leia-filter-state">
-              <label for="leia-filter-state" class="form-label"
-                     i18n:translate="">Estat de publicació</label>
-              <select class="form-select form-select-sm leia-filter-estat"
-                      id="leia-filter-state" aria-controls="leia-cataleg-list">
-                <option value="" i18n:translate="">Tots</option>
-                <option tal:repeat="state view/publication_states"
-                        tal:attributes="value state/id"
-                        tal:content="state/title">Esborrany</option>
-              </select>
-            </div>
-          </div>
-
           <div class="leia-tags" role="group"
                aria-label="Filtrar per tipus"
                i18n:attributes="aria-label"
                tal:define="tags view/tags"
                tal:condition="tags">
             <button type="button" class="leia-tag" aria-pressed="false"
+                    data-filter="tipus"
                     tal:repeat="tag tags"
-                    tal:attributes="data-tipus tag/token"
+                    tal:attributes="data-value tag/token"
                     tal:content="tag/title">Xatbot</button>
+          </div>
+
+          <div class="leia-tags" role="group"
+               aria-label="Filtrar per àmbit d'aplicació"
+               i18n:attributes="aria-label"
+               tal:define="tags view/ambit_tags"
+               tal:condition="tags">
+            <button type="button" class="leia-tag" aria-pressed="false"
+                    data-filter="ambit"
+                    tal:repeat="tag tags"
+                    tal:attributes="data-value tag/token"
+                    tal:content="tag/title">Docència</button>
           </div>
         </div>
 
@@ -111,9 +103,8 @@
             aria-labelledby="leia-cataleg-title">
           <li class="leia-card" tal:repeat="recurs recursos"
               tal:attributes="data-tipus recurs/tipus;
-                              data-search recurs/search;
-                              data-estat-publicacio recurs/review_state;
-                              data-mine python:recurs['mine'] and 'true' or 'false'">
+                              data-ambit recurs/ambit;
+                              data-search recurs/search">
             <div class="leia-card__body">
               <div class="leia-card__badges">
                 <div class="leia-card__badges-group">

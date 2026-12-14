@@ -10,15 +10,19 @@ from plone.autoform.interfaces import READ_PERMISSIONS_KEY
 from plone.dexterity.interfaces import IDexteritySchema
 from plone.supermodel import model
 from zope import schema
+from z3c.form import validator
 from z3c.form.browser.select import SelectFieldWidget
 from zope.component import getUtility
 from zope.component import queryUtility
+from zope.i18n import translate
+from zope.interface import Invalid
 from zope.security.interfaces import IPermission
 from zope.schema.interfaces import IVocabularyFactory
 
 from AccessControl import getSecurityManager
 
 from genweb6.leia import _
+from genweb6.leia.interfaces import IGenweb6LeiaLayer
 from genweb6.leia.permissions import VIEW_RESTRICTED_FIELDS_ID
 from genweb6.leia.vocabularies import USUARIS_MIN_CHARS
 from genweb6.leia.vocabularies import USUARIS_VOCABULARY
@@ -38,6 +42,21 @@ def richtext(title):
         output_mime_type='text/x-html-safe',
         allowed_mime_types=('text/html',),
     )
+
+
+def es_url_web_segura(value):
+    return (value or u'').lower().startswith(('http://', 'https://'))
+
+
+class URLNoValida(schema.ValidationError):
+    __doc__ = _(u'Cal una adreça web que comenci per http:// o https://.')
+
+
+def es_url_web(value):
+    """Només http(s): l'enllaç es pinta a la fitxa (res de javascript:)."""
+    if value and not es_url_web_segura(value):
+        raise URLNoValida(value)
+    return True
 
 
 def responsables(title):
@@ -90,6 +109,22 @@ class IRecurs(model.Schema, IDexteritySchema):
         required=True,
     )
 
+    directives.widget('ambit', SelectFieldWidget, prompt=True,
+                      promptMessage=_(u'Trieu una opció'))
+    ambit = schema.Choice(
+        title=_(u"Àmbit d'aplicació"),
+        vocabulary='genweb6.leia.vocabularies.ambits',
+        required=False,
+    )
+
+    url_acces = schema.URI(
+        title=_(u"URL d'accés"),
+        description=_(u"Enllaç directe a l'eina o a la pàgina on s'allotja "
+                      u"el recurs."),
+        required=False,
+        constraint=es_url_web,
+    )
+
     informacio_entrada = richtext(_(u"Informació d'entrada"))
 
     tractament_dades = richtext(_(u'Tractament de dades'))
@@ -103,7 +138,31 @@ class IRecurs(model.Schema, IDexteritySchema):
         required=True,
     )
 
+    # Obligatòria si s'inclouen dades personals (ReferenciaRatValidator)
+    referencia_rat = schema.TextLine(
+        title=_(u'Referència RAT / EIPD'),
+        description=_(u"Codi del Registre d'Activitats de Tractament (i de "
+                      u"l'Avaluació d'Impacte, si escau). Obligatori si "
+                      u"s'inclouen dades personals."),
+        required=False,
+    )
+
     model_infraestructura = richtext(_(u'Model i infraestructura'))
+
+    directives.widget('origen', SelectFieldWidget, prompt=True,
+                      promptMessage=_(u'Trieu una opció'))
+    origen = schema.Choice(
+        title=_(u'Origen'),
+        vocabulary='genweb6.leia.vocabularies.origens',
+        required=False,
+    )
+
+    proveidor = schema.TextLine(
+        title=_(u'Proveïdor'),
+        description=_(u'Empresa o projecte que proporciona la solució, si no '
+                      u'és un desenvolupament intern.'),
+        required=False,
+    )
 
     unitat_funcional = richtext(_(u'Unitat funcional'))
 
@@ -127,6 +186,8 @@ class IRecurs(model.Schema, IDexteritySchema):
 
     integracions = richtext(_(u"Integracions i ús d'eines (MCP o altres)"))
 
+    supervisio_humana = richtext(_(u'Supervisió humana'))
+
     nivell_risc = schema.Choice(
         title=_(u'Nivell de risc (RIA)'),
         vocabulary='genweb6.leia.vocabularies.nivells_risc',
@@ -136,11 +197,39 @@ class IRecurs(model.Schema, IDexteritySchema):
 
     avaluacio_riscos = richtext(_(u'Avaluació de riscos'))
 
+    directives.widget('data_darrera_auditoria', DateFieldWidgetAmbId)
+    data_darrera_auditoria = schema.Date(
+        title=_(u'Data de darrera auditoria'),
+        description=_(u'Última revisió ètica, tècnica o legal.'),
+        required=False,
+    )
+
+    directives.widget('data_propera_auditoria', DateFieldWidgetAmbId)
+    data_propera_auditoria = schema.Date(
+        title=_(u'Data prevista de la propera auditoria'),
+        required=False,
+    )
+
 
 # Camps no públics: només els veuen els que tenen el permís
 # "genweb6.leia: View restricted fields" (Manager i els rols LEIA: Product
-# Owner, Webmaster i Viewer). Pendent que ens passin la llista.
-CAMPS_RESTRINGITS = ()
+# Owner, Webmaster i Viewer).
+CAMPS_RESTRINGITS = (
+    'codi',
+    'estat',
+    'model_infraestructura',
+    'unitat_funcional',
+    'responsable_funcional',
+    'responsable_tic',
+    'acces',
+    'integracions',
+    'avaluacio_riscos',
+    'origen',
+    'proveidor',
+    'data_darrera_auditoria',
+    'data_propera_auditoria',
+    'referencia_rat',
+)
 
 
 def restringeix_camps(schema, names, permission=VIEW_RESTRICTED_FIELDS_ID):
@@ -166,20 +255,57 @@ def camp_visible(context, name):
     return bool(getSecurityManager().checkPermission(permission.title, context))
 
 
+def rat_obligatoria(dades_personals, referencia_rat):
+    """Si falta la referència RAT / EIPD: és obligatòria amb dades personals."""
+    return dades_personals == 'si' and not (referencia_rat or u'').strip()
+
+
+class ReferenciaRatValidator(validator.SimpleFieldValidator):
+    """Error al mateix camp "Referència RAT / EIPD" (un invariant el
+    mostraria a dalt de tot del formulari)."""
+
+    def validate(self, value, force=False):
+        validator.SimpleFieldValidator.validate(self, value, force=force)
+        if rat_obligatoria(self._dades_personals(), value):
+            raise Invalid(_(u"Cal indicar la referència RAT / EIPD si "
+                            u"s'inclouen dades personals."))
+
+    def _dades_personals(self):
+        widgets = getattr(self.view, 'widgets', None)
+        widget = widgets.get('dades_personals') if widgets is not None else None
+        if widget is not None:
+            value = widget.value  # llista de tokens del <select>
+            return value[0] if value else None
+        return getattr(self.context, 'dades_personals', None)
+
+
+validator.WidgetValidatorDiscriminators(
+    ReferenciaRatValidator, request=IGenweb6LeiaLayer,
+    field=IRecurs['referencia_rat'])
+
+
 # Files de la fitxa (després de "Data d'alta / Estat", "Descripció" i "Tipus"),
 # en l'ordre del disseny.
 FITXA_ROWS = (
+    ('ambit', _(u"Àmbit d'aplicació")),
+    ('url_acces', _(u"URL d'accés")),
     ('informacio_entrada', _(u"Informació d'entrada")),
     ('tractament_dades', _(u'Tractament de dades')),
     ('dades_personals', _(u"S'inclouen dades personals")),
+    ('referencia_rat', _(u'Referència RAT / EIPD')),
     ('model_infraestructura', _(u'Model i infraestructura')),
+    # Origen i proveïdor, en una sola fila
+    ('origen', _(u'Origen / Proveïdor')),
     ('unitat_funcional', _(u'Unitat funcional')),
     ('responsable_funcional', _(u'Responsable funcional')),
     ('responsable_tic', _(u'Responsable TIC')),
     ('acces', _(u'Accés')),
     ('integracions', _(u"Integracions i ús d'eines (MCP o altres)")),
+    ('supervisio_humana', _(u'Supervisió humana')),
     ('nivell_risc', _(u'Nivell de risc (RIA)')),
     ('avaluacio_riscos', _(u'Avaluació de riscos')),
+    # Darrera auditoria i propera, en una sola fila
+    ('data_darrera_auditoria', _(u'Auditoria')),
 )
 
 # Etiqueta de la fitxa quan hi ha més d'una persona.
@@ -280,6 +406,36 @@ class View(BrowserView):
     def descripcio(self):
         return self._richtext('descripcio')
 
+    def _translate(self, msg):
+        return translate(msg, context=self.request)
+
+    def origen(self):
+        """«Contractat a un tercer (Microsoft)», o només una de les dues parts."""
+        if not self.visible('origen'):
+            return None
+        origen = self._term_title('genweb6.leia.vocabularies.origens',
+                                  self.context.origen)
+        origen = self._translate(origen) if origen else None
+        proveidor = (self.context.proveidor or u'').strip()
+        if proveidor and not self.visible('proveidor'):
+            proveidor = u''
+        if origen and proveidor:
+            return u'{} ({})'.format(origen, proveidor)
+        return origen or proveidor or None
+
+    def auditoria(self):
+        """«12/03/2026 · Propera: 12/03/2027», o només una de les dues dates."""
+        parts = []
+        darrera = self.context.data_darrera_auditoria
+        if isinstance(darrera, date) and self.visible('data_darrera_auditoria'):
+            parts.append(darrera.strftime('%d/%m/%Y'))
+        propera = self.context.data_propera_auditoria
+        if isinstance(propera, date) and self.visible('data_propera_auditoria'):
+            parts.append(self._translate(_(
+                u'leia_propera_auditoria', default=u'Propera: ${data}',
+                mapping={'data': propera.strftime('%d/%m/%Y')})))
+        return u' · '.join(parts) or None
+
     def rows(self):
         """Files de la fitxa amb valor. Els camps buits no es mostren.
 
@@ -292,6 +448,19 @@ class View(BrowserView):
             if name == 'dades_personals':
                 kind, value = 'text', self._term_title(
                     'genweb6.leia.vocabularies.si_no', self.context.dades_personals)
+            elif name == 'ambit':
+                kind, value = 'text', self._term_title(
+                    'genweb6.leia.vocabularies.ambits', self.context.ambit)
+            elif name == 'url_acces':
+                value = self.context.url_acces
+                # Dades d'abans de la validació: mai un enllaç no web
+                kind = 'url' if value and es_url_web_segura(value) else 'text'
+            elif name == 'referencia_rat':
+                kind, value = 'text', self.context.referencia_rat
+            elif name == 'origen':
+                kind, value = 'text', self.origen()
+            elif name == 'data_darrera_auditoria':
+                kind, value = 'text', self.auditoria()
             elif name == 'nivell_risc':
                 kind, value = 'text', self.nivell_risc()
             elif name in LABELS_PLURAL:

@@ -86,13 +86,13 @@ class View(BrowserView):
         estats = self._vocabulary('genweb6.leia.vocabularies.estats')
         tipus = self._vocabulary('genweb6.leia.vocabularies.tipus')
         riscs = self._vocabulary('genweb6.leia.vocabularies.nivells_risc')
+        ambits = self._vocabulary('genweb6.leia.vocabularies.ambits')
         brains = api.content.find(
             context=self.context,
             depth=1,
             portal_type='genweb6.leia.recurs',
             sort_on='getObjPositionInParent',
         )
-        userid = self._userid()
         result = []
         for brain in brains:
             obj = brain.getObject()
@@ -106,6 +106,8 @@ class View(BrowserView):
                 'tipus': camp('tipus', obj.tipus or u''),
                 'tipus_title': camp('tipus', self._term_title(tipus, obj.tipus)),
                 'risc': camp('nivell_risc', self._term_title(riscs, obj.nivell_risc)),
+                'ambit': camp('ambit', obj.ambit or u''),
+                'ambit_title': camp('ambit', self._term_title(ambits, obj.ambit)),
                 'descripcio': camp('descripcio', html_to_text(obj.descripcio)),
                 'unitat': camp('unitat_funcional', html_to_text(obj.unitat_funcional)),
                 'modified': brain.modified,
@@ -113,11 +115,11 @@ class View(BrowserView):
                 # Etiqueta només per als que no són públics (i si es gestiona)
                 'review_state_title': (self._state_title(state)
                                        if state != 'published' else u''),
-                'mine': bool(userid) and obj.Creator() == userid,
             }
             item['search'] = u' '.join([
                 item['codi'], item['title'], item['estat'], item['tipus_title'],
-                item['risc'], item['descripcio'], item['unitat'],
+                item['risc'], item['ambit_title'], item['descripcio'],
+                item['unitat'],
             ])
             result.append(item)
         self._recursos = result
@@ -130,11 +132,6 @@ class View(BrowserView):
             return value if camp_visible(obj, name) else u''
         return camp
 
-    def _userid(self):
-        if api.user.is_anonymous():
-            return None
-        return api.user.get_current().getId()
-
     def _state_title(self, state):
         wf_tool = api.portal.get_tool('portal_workflow')
         title = wf_tool.getTitleForStateOnType(state, 'genweb6.leia.recurs')
@@ -142,21 +139,12 @@ class View(BrowserView):
 
     def can_manage(self):
         """Product Owner o Webmaster LEIA en aquest catàleg: veuen l'estat de
-        publicació i els filtres per estat i "Només els meus"."""
+        publicació dels recursos."""
         if self._can_manage is None:
             self._can_manage = (
                 not api.user.is_anonymous()
                 and api.user.has_permission(ADD_RECURS, obj=self.context))
         return self._can_manage
-
-    def publication_states(self):
-        """Opcions del filtre per estat de publicació."""
-        wf = api.portal.get_tool('portal_workflow').getWorkflowById(
-            'leia_recurs_workflow')
-        return [{'id': state_id,
-                 'title': translate(wf.states[state_id].title, domain='plone',
-                                    context=self.request)}
-                for state_id in ('esborrany', 'pending', 'published', 'intranet')]
 
     def pending_count(self):
         """Pendents d'aquest catàleg, només per a qui els pot aprovar."""
@@ -169,13 +157,20 @@ class View(BrowserView):
         portal_state = self.context.restrictedTraverse('@@plone_portal_state')
         return portal_state.navigation_root_url() + '/@@leia-pendents'
 
-    def tags(self):
-        """Etiquetes de filtre: els termes del vocabulari de tipus."""
+    def _tags(self, vocabulary_name):
         return [
             {'token': term.token,
              'title': translate(term.title, context=self.request)}
-            for term in self._vocabulary('genweb6.leia.vocabularies.tipus')
+            for term in self._vocabulary(vocabulary_name)
         ]
+
+    def tags(self):
+        """Etiquetes de filtre: els termes del vocabulari de tipus."""
+        return self._tags('genweb6.leia.vocabularies.tipus')
+
+    def ambit_tags(self):
+        """Etiquetes de filtre per àmbit d'aplicació."""
+        return self._tags('genweb6.leia.vocabularies.ambits')
 
     def last_update(self):
         """Data de l'última modificació del catàleg o dels seus recursos."""

@@ -666,30 +666,6 @@ header:has(> .leia-hero) {
   }
 }
 
-.leia-manage-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 32px;
-  font-family: 'Roboto', sans-serif;
-  font-size: 14px;
-
-  .form-check {
-    margin: 0;
-  }
-
-  .leia-filter-state {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    .form-label {
-      margin: 0;
-      white-space: nowrap;
-    }
-  }
-}
-
 // Pendents d'aprovació
 .leia-pendents {
   font-family: 'Roboto', sans-serif;

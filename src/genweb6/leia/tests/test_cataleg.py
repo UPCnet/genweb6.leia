@@ -53,7 +53,7 @@ class TestCataleg(LeiaIntegrationTestCase):
 
     def test_dades_de_la_targeta(self):
         recurs = self.create_recurs(
-            tipus='aplicacio', nivell_risc='alt',
+            tipus='aplicacio', nivell_risc='alt', ambit='docencia',
             descripcio=html(u'<p>Correcció de <b>proves</b></p>'),
             unitat_funcional=html(u'<p>SAIP</p>'))
         item = self.view().recursos()[0]
@@ -64,8 +64,11 @@ class TestCataleg(LeiaIntegrationTestCase):
         self.assertEqual(item['risc'], u'Alt')
         self.assertEqual(item['descripcio'], u'Correcció de proves')
         self.assertEqual(item['unitat'], u'SAIP')
+        self.assertEqual(item['ambit'], 'docencia')
+        self.assertEqual(item['ambit_title'], u'Docència')
         for text in (u'2.1', u"Xatbot de l'e-Secretaria", u'Producció',
-                     u'Aplicació', u'Alt', u'Correcció de proves', u'SAIP'):
+                     u'Aplicació', u'Alt', u'Docència', u'Correcció de proves',
+                     u'SAIP'):
             self.assertIn(text, item['search'])
 
     def test_recursos_es_calcula_un_cop(self):
@@ -77,6 +80,16 @@ class TestCataleg(LeiaIntegrationTestCase):
         tags = self.view().tags()
         self.assertEqual(tags[0], {'token': 'xatbot', 'title': u'Xatbot'})
         self.assertIn({'token': 'aplicacio', 'title': u'Aplicació'}, tags)
+
+    def test_ambit_tags(self):
+        self.assertEqual(
+            [tag['token'] for tag in self.view().ambit_tags()],
+            ['docencia', 'recerca', 'gestio', 'atencio_estudiantat'])
+
+    def test_recurs_sense_ambit(self):
+        self.create_recurs()
+        item = self.view().recursos()[0]
+        self.assertEqual((item['ambit'], item['ambit_title']), (u'', u''))
 
     def test_comptador(self):
         self.create_recurs('a')
@@ -119,10 +132,15 @@ class TestCataleg(LeiaIntegrationTestCase):
         self.assertIn(u'Aquest registre centralitza', self.view().intro())
 
     def test_render(self):
-        self.create_recurs(tipus='aplicacio')
+        self.create_recurs(tipus='aplicacio', ambit='recerca')
         output = self.view()()
         self.assertIn(u'id="leia-cataleg-list"', output)
         self.assertIn(u'data-tipus="aplicacio"', output)
+        self.assertIn(u'data-ambit="recerca"', output)
+        # Etiquetes de filtre dels dos grups
+        self.assertIn(u'data-filter="tipus" data-value="aplicacio"', output)
+        self.assertIn(u'data-filter="ambit" data-value="recerca"', output)
+        self.assertIn(u"Filtrar per àmbit d'aplicació", output)
         self.assertIn(u"Xatbot de l'e-Secretaria", output)
 
     def test_render_buit(self):
@@ -160,32 +178,21 @@ class TestCatalegGestio(LeiaWorkflowTestCase):
         logout()
         recursos = self.cataleg.restrictedTraverse('@@view').recursos()
         self.assertEqual([r['title'] for r in recursos], [u'Recurs de editor2'])
-        self.assertFalse(recursos[0]['mine'])
 
     def test_l_editor_veu_els_seus_esborranys(self):
         recursos = {r['title']: r for r in self.view('editor').recursos()}
         self.assertEqual(sorted(recursos), [u'Recurs de editor', u'Recurs de editor2'])
         meu = recursos[u'Recurs de editor']
-        self.assertTrue(meu['mine'])
         self.assertEqual(meu['review_state'], 'pending')
         self.assertEqual(meu['review_state_title'], u"Pendent d'aprovació")
         public = recursos[u'Recurs de editor2']
-        self.assertFalse(public['mine'])
         self.assertEqual(public['review_state_title'], u'')  # públic: sense etiqueta
-
-    def test_estats_del_filtre(self):
-        self.assertEqual(
-            [(s['id'], s['title']) for s in self.view('editor').publication_states()],
-            [('esborrany', u'Esborrany'), ('pending', u"Pendent d'aprovació"),
-             ('published', u'Publicat'), ('intranet', u'Intranet')])
 
     def test_render_per_a_l_editor(self):
         output = self.view('editor')()
-        self.assertIn(u'id="leia-filter-mine"', output)
-        self.assertIn(u'id="leia-filter-state"', output)
+        self.assertNotIn(u'leia-filter-mine', output)
+        self.assertNotIn(u'leia-filter-state', output)
         self.assertIn(u'leia-badge--pending', output)
-        self.assertIn(u'data-mine="true"', output)
-        self.assertIn(u'data-estat-publicacio="pending"', output)
         self.assertNotIn(u'leia-cataleg__pendents', output)  # no aprova
 
     def test_render_public_sense_res_de_gestio(self):

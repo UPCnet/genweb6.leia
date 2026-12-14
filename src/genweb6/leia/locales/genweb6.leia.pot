@@ -267,15 +267,6 @@ msgstr ""
 msgid "leia_cataleg_pendents"
 msgstr ""
 
-msgid "Només els meus"
-msgstr ""
-
-msgid "Estat de publicació"
-msgstr ""
-
-msgid "Tots"
-msgstr ""
-
 #. Default: "«${title}» (s'obre en una pestanya nova)"
 msgid "leia_pendents_veure_sr"
 msgstr ""
@@ -290,4 +281,80 @@ msgstr ""
 
 #. Default: "de «${title}»"
 msgid "leia_pendents_boto_sr"
+msgstr ""
+
+msgid "Àmbit d'aplicació"
+msgstr ""
+
+msgid "Filtrar per àmbit d'aplicació"
+msgstr ""
+
+msgid "Docència"
+msgstr ""
+
+msgid "Recerca"
+msgstr ""
+
+msgid "Gestió / Administració"
+msgstr ""
+
+msgid "Atenció a l'estudiantat"
+msgstr ""
+
+msgid "URL d'accés"
+msgstr ""
+
+msgid "Enllaç directe a l'eina o a la pàgina on s'allotja el recurs."
+msgstr ""
+
+msgid "Cal una adreça web que comenci per http:// o https://."
+msgstr ""
+
+msgid "Referència RAT / EIPD"
+msgstr ""
+
+msgid "Codi del Registre d'Activitats de Tractament (i de l'Avaluació d'Impacte, si escau). Obligatori si s'inclouen dades personals."
+msgstr ""
+
+msgid "Cal indicar la referència RAT / EIPD si s'inclouen dades personals."
+msgstr ""
+
+msgid "Origen"
+msgstr ""
+
+msgid "Proveïdor"
+msgstr ""
+
+msgid "Origen / Proveïdor"
+msgstr ""
+
+msgid "Empresa o projecte que proporciona la solució, si no és un desenvolupament intern."
+msgstr ""
+
+msgid "Desenvolupament intern (UPC)"
+msgstr ""
+
+msgid "Programari lliure"
+msgstr ""
+
+msgid "Contractat a un tercer"
+msgstr ""
+
+msgid "Supervisió humana"
+msgstr ""
+
+msgid "Data de darrera auditoria"
+msgstr ""
+
+msgid "Última revisió ètica, tècnica o legal."
+msgstr ""
+
+msgid "Data prevista de la propera auditoria"
+msgstr ""
+
+msgid "Auditoria"
+msgstr ""
+
+#. Default: "Propera: ${data}"
+msgid "leia_propera_auditoria"
 msgstr ""

@@ -33,6 +33,21 @@ TIPUS = [
     ('automatitzacio', _(u'Automatització')),
 ]
 
+# Àmbit d'aplicació (filtre del catàleg)
+AMBITS = [
+    ('docencia', _(u'Docència')),
+    ('recerca', _(u'Recerca')),
+    ('gestio', _(u'Gestió / Administració')),
+    ('atencio_estudiantat', _(u"Atenció a l'estudiantat")),
+]
+
+# Origen del recurs; el proveïdor concret va en un camp de text a part
+ORIGENS = [
+    ('intern', _(u'Desenvolupament intern (UPC)')),
+    ('lliure', _(u'Programari lliure')),
+    ('tercer', _(u'Contractat a un tercer')),
+]
+
 SI_NO = [
     ('si', _(u'Sí')),
     ('no', _(u'No')),
@@ -83,6 +98,26 @@ class NivellsRiscVocabulary(object):
 
 
 NivellsRiscVocabularyFactory = NivellsRiscVocabulary()
+
+
+@implementer(IVocabularyFactory)
+class AmbitsVocabulary(object):
+
+    def __call__(self, context):
+        return _make_vocabulary(AMBITS)
+
+
+AmbitsVocabularyFactory = AmbitsVocabulary()
+
+
+@implementer(IVocabularyFactory)
+class OrigensVocabulary(object):
+
+    def __call__(self, context):
+        return _make_vocabulary(ORIGENS)
+
+
+OrigensVocabularyFactory = OrigensVocabulary()
 
 
 @implementer(IVocabularyFactory)

@@ -14,9 +14,6 @@
   function init(section) {
     var input = section.querySelector('.leia-search__input');
     var tags = Array.prototype.slice.call(section.querySelectorAll('.leia-tag'));
-    // Filtres de gestió: només hi són per a Product Owner i Webmaster LEIA
-    var mine = section.querySelector('.leia-filter-mine');
-    var estat = section.querySelector('.leia-filter-estat');
     var cards = Array.prototype.slice.call(section.querySelectorAll('.leia-card'));
     var count = section.querySelector('.leia-cataleg__count');
     var empty = section.querySelector('.leia-cataleg__empty[hidden]');
@@ -80,18 +77,21 @@
 
     function filter() {
       var words = normalize(input ? input.value : '').split(/\s+/).filter(Boolean);
-      var active = tags
-        .filter(function (tag) { return tag.getAttribute('aria-pressed') === 'true'; })
-        .map(function (tag) { return tag.getAttribute('data-tipus'); });
-
-      var onlyMine = mine && mine.checked;
-      var state = estat ? estat.value : '';
+      // Etiquetes premudes per filtre ({tipus: [...], ambit: [...]}): dins
+      // d'un mateix filtre n'hi ha prou amb una; entre filtres, totes.
+      var active = {};
+      tags.forEach(function (tag) {
+        if (tag.getAttribute('aria-pressed') !== 'true') { return; }
+        var name = tag.getAttribute('data-filter');
+        (active[name] = active[name] || []).push(tag.getAttribute('data-value'));
+      });
+      var filters = Object.keys(active);
 
       matches = cards.filter(function (card) {
-        var matchTipus = !active.length || active.indexOf(card.getAttribute('data-tipus')) !== -1;
-        var matchMine = !onlyMine || card.getAttribute('data-mine') === 'true';
-        var matchState = !state || card.getAttribute('data-estat-publicacio') === state;
-        return matchTipus && matchMine && matchState && words.every(function (word) {
+        var matchTags = filters.every(function (name) {
+          return active[name].indexOf(card.getAttribute('data-' + name)) !== -1;
+        });
+        return matchTags && words.every(function (word) {
           return card._leiaSearch.indexOf(word) !== -1;
         });
       });
@@ -116,12 +116,6 @@
 
     if (input) {
       input.addEventListener('input', filter);
-    }
-    if (mine) {
-      mine.addEventListener('change', filter);
-    }
-    if (estat) {
-      estat.addEventListener('change', filter);
     }
     tags.forEach(function (tag) {
       tag.addEventListener('click', function () {

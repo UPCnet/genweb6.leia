@@ -18,6 +18,16 @@
     />
 
   <utility
+    component=".vocabularies.AmbitsVocabularyFactory"
+    name="genweb6.leia.vocabularies.ambits"
+    />
+
+  <utility
+    component=".vocabularies.OrigensVocabularyFactory"
+    name="genweb6.leia.vocabularies.origens"
+    />
+
+  <utility
     component=".vocabularies.SiNoVocabularyFactory"
     name="genweb6.leia.vocabularies.si_no"
     />

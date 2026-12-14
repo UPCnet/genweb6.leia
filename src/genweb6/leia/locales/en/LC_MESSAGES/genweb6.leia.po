@@ -270,15 +270,6 @@ msgstr "There are no resources pending approval."
 msgid "leia_cataleg_pendents"
 msgstr "Pending approval: ${count}"
 
-msgid "Només els meus"
-msgstr "Only mine"
-
-msgid "Estat de publicació"
-msgstr "Publication state"
-
-msgid "Tots"
-msgstr "All"
-
 #. Default: "«${title}» (s'obre en una pestanya nova)"
 msgid "leia_pendents_veure_sr"
 msgstr "“${title}” (opens in a new tab)"
@@ -294,3 +285,79 @@ msgstr "Reason for sending back “${title}”"
 #. Default: "de «${title}»"
 msgid "leia_pendents_boto_sr"
 msgstr "of “${title}”"
+
+msgid "Àmbit d'aplicació"
+msgstr "Scope of application"
+
+msgid "Filtrar per àmbit d'aplicació"
+msgstr "Filter by scope of application"
+
+msgid "Docència"
+msgstr "Teaching"
+
+msgid "Recerca"
+msgstr "Research"
+
+msgid "Gestió / Administració"
+msgstr "Management / Administration"
+
+msgid "Atenció a l'estudiantat"
+msgstr "Student services"
+
+msgid "URL d'accés"
+msgstr "Access URL"
+
+msgid "Enllaç directe a l'eina o a la pàgina on s'allotja el recurs."
+msgstr "Direct link to the tool or to the page where the resource is hosted."
+
+msgid "Cal una adreça web que comenci per http:// o https://."
+msgstr "A web address starting with http:// or https:// is required."
+
+msgid "Referència RAT / EIPD"
+msgstr "RAT / DPIA reference"
+
+msgid "Codi del Registre d'Activitats de Tractament (i de l'Avaluació d'Impacte, si escau). Obligatori si s'inclouen dades personals."
+msgstr "Code of the Record of Processing Activities (and of the Data Protection Impact Assessment, if applicable). Required if personal data is included."
+
+msgid "Cal indicar la referència RAT / EIPD si s'inclouen dades personals."
+msgstr "The RAT / DPIA reference is required if personal data is included."
+
+msgid "Origen"
+msgstr "Origin"
+
+msgid "Proveïdor"
+msgstr "Provider"
+
+msgid "Origen / Proveïdor"
+msgstr "Origin / Provider"
+
+msgid "Empresa o projecte que proporciona la solució, si no és un desenvolupament intern."
+msgstr "Company or project that provides the solution, if it is not developed in-house."
+
+msgid "Desenvolupament intern (UPC)"
+msgstr "In-house development (UPC)"
+
+msgid "Programari lliure"
+msgstr "Free software"
+
+msgid "Contractat a un tercer"
+msgstr "Contracted to a third party"
+
+msgid "Supervisió humana"
+msgstr "Human oversight"
+
+msgid "Data de darrera auditoria"
+msgstr "Date of last audit"
+
+msgid "Última revisió ètica, tècnica o legal."
+msgstr "Last ethical, technical or legal review."
+
+msgid "Data prevista de la propera auditoria"
+msgstr "Planned date of next audit"
+
+msgid "Auditoria"
+msgstr "Audit"
+
+#. Default: "Propera: ${data}"
+msgid "leia_propera_auditoria"
+msgstr "Next: ${data}"

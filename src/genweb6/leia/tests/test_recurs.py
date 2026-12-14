@@ -14,7 +14,10 @@ from zope.schema import getFieldNamesInOrder
 from zope.schema.interfaces import IVocabularyFactory
 
 from genweb6.leia import vocabularies
+from genweb6.leia.content.recurs.recurs import es_url_web
 from genweb6.leia.content.recurs.recurs import IRecurs
+from genweb6.leia.content.recurs.recurs import rat_obligatoria
+from genweb6.leia.content.recurs.recurs import URLNoValida
 from genweb6.leia.tests.base import html
 from genweb6.leia.tests.base import LeiaIntegrationTestCase
 
@@ -24,7 +27,7 @@ from unittest import mock
 RICHTEXT_FIELDS = (
     'descripcio', 'informacio_entrada', 'tractament_dades',
     'model_infraestructura', 'unitat_funcional', 'acces', 'integracions',
-    'avaluacio_riscos',
+    'supervisio_humana', 'avaluacio_riscos',
 )
 RESPONSABLES = ('responsable_funcional', 'responsable_tic')
 
@@ -67,6 +70,58 @@ class TestEsquema(LeiaIntegrationTestCase):
         self.assertIs(params.widget_factory, SelectFieldWidget)
         self.assertTrue(params.params['prompt'])
         self.assertEqual(params.params['promptMessage'], u'Trieu una opció')
+
+    def test_camps_nous_opcionals(self):
+        for name in ('ambit', 'url_acces', 'referencia_rat', 'origen',
+                     'proveidor', 'supervisio_humana', 'data_darrera_auditoria',
+                     'data_propera_auditoria'):
+            self.assertFalse(IRecurs[name].required, name)
+
+    def test_ambit_i_origen_amb_vocabulari_i_prompt(self):
+        for name, vocabulary in (('ambit', 'genweb6.leia.vocabularies.ambits'),
+                                 ('origen', 'genweb6.leia.vocabularies.origens')):
+            field = IRecurs[name]
+            self.assertIsInstance(field, schema.Choice, name)
+            self.assertEqual(field.vocabularyName, vocabulary, name)
+            self.assertIsNone(field.default, name)
+            params = widget_params(name)
+            self.assertIs(params.widget_factory, SelectFieldWidget, name)
+            self.assertTrue(params.params['prompt'], name)
+
+    def test_dates_d_auditoria(self):
+        for name in ('data_darrera_auditoria', 'data_propera_auditoria'):
+            self.assertIs(type(IRecurs[name]), schema.Date, name)
+
+    def test_ordre_dels_camps_nous(self):
+        names = getFieldNamesInOrder(IRecurs)
+        self.assertEqual(names[names.index('tipus'):names.index('tipus') + 3],
+                         ['tipus', 'ambit', 'url_acces'])
+        self.assertEqual(names.index('dades_personals') + 1,
+                         names.index('referencia_rat'))
+        self.assertEqual(names.index('model_infraestructura') + 1,
+                         names.index('origen'))
+        self.assertEqual(names.index('origen') + 1, names.index('proveidor'))
+        self.assertEqual(names.index('integracions') + 1,
+                         names.index('supervisio_humana'))
+        self.assertEqual(names[-2:], ['data_darrera_auditoria',
+                                      'data_propera_auditoria'])
+
+    def test_url_acces_nomes_web(self):
+        field = IRecurs['url_acces']
+        field.validate('https://upcexams.upc.edu')
+        field.validate('http://example.upc.edu/eina')
+        self.assertTrue(es_url_web(None))
+        for value in ('javascript:alert(1)', 'JavaScript:alert(1)',
+                      'ftp://fitxers.upc.edu', 'mailto:a@upc.edu'):
+            with self.assertRaises(URLNoValida):
+                field.validate(value)
+
+    def test_rat_obligatoria_amb_dades_personals(self):
+        self.assertTrue(rat_obligatoria('si', None))
+        self.assertTrue(rat_obligatoria('si', u'   '))
+        self.assertFalse(rat_obligatoria('si', u'RAT-2026-014'))
+        self.assertFalse(rat_obligatoria('no', None))
+        self.assertFalse(rat_obligatoria(None, None))
 
     def test_responsables_son_llistes_d_usuaris(self):
         for name in RESPONSABLES:
@@ -254,6 +309,85 @@ class TestVista(LeiaIntegrationTestCase):
         row = self.rows(recurs)['informacio_entrada']
         self.assertEqual(row['kind'], 'html')
         self.assertIn(u'<b>públics</b>', row['value'])
+
+    def test_ambit(self):
+        row = self.rows(self.create_recurs(ambit='gestio'))['ambit']
+        self.assertEqual((row['kind'], row['value']),
+                         ('text', u'Gestió / Administració'))
+
+    def test_url_acces_es_un_enllac(self):
+        recurs = self.create_recurs(url_acces='https://upcexams.upc.edu')
+        row = self.rows(recurs)['url_acces']
+        self.assertEqual((row['kind'], row['value']),
+                         ('url', 'https://upcexams.upc.edu'))
+        output = self.view(recurs)()
+        self.assertIn(u'href="https://upcexams.upc.edu"', output)
+
+    def test_url_no_web_antiga_no_es_enllac(self):
+        # Desada abans de la validació (o per codi): es mostra com a text
+        recurs = self.create_recurs()
+        recurs.url_acces = 'javascript:alert(1)'
+        self.assertEqual(self.rows(recurs)['url_acces']['kind'], 'text')
+        self.assertNotIn(u'href="javascript:', self.view(recurs)())
+
+    def test_origen_i_proveidor(self):
+        recurs = self.create_recurs(origen='tercer', proveidor=u'Microsoft')
+        view = self.view(recurs)
+        self.assertEqual(view.origen(), u'Contractat a un tercer (Microsoft)')
+        self.assertEqual(self.rows(recurs)['origen']['label'],
+                         u'Origen / Proveïdor')
+        recurs.proveidor = u'  '
+        self.assertEqual(view.origen(), u'Contractat a un tercer')
+        recurs.origen = None
+        recurs.proveidor = u'Whisper (OpenAI)'
+        self.assertEqual(view.origen(), u'Whisper (OpenAI)')
+        recurs.proveidor = None
+        self.assertIsNone(view.origen())
+        self.assertNotIn('origen', self.rows(recurs))
+
+    def test_auditoria(self):
+        recurs = self.create_recurs(data_darrera_auditoria=date(2026, 3, 12),
+                                    data_propera_auditoria=date(2027, 3, 12))
+        view = self.view(recurs)
+        self.assertEqual(view.auditoria(), u'12/03/2026 · Propera: 12/03/2027')
+        recurs.data_propera_auditoria = None
+        self.assertEqual(view.auditoria(), u'12/03/2026')
+        recurs.data_darrera_auditoria = None
+        recurs.data_propera_auditoria = date(2027, 3, 12)
+        self.assertEqual(view.auditoria(), u'Propera: 12/03/2027')
+        recurs.data_propera_auditoria = None
+        self.assertIsNone(view.auditoria())
+
+    def test_referencia_rat(self):
+        recurs = self.create_recurs(dades_personals='si',
+                                    referencia_rat=u'RAT-2026-014')
+        self.assertEqual(self.rows(recurs)['referencia_rat']['value'],
+                         u'RAT-2026-014')
+
+    def test_recurs_antic_sense_camps_nous(self):
+        # Recursos creats abans d'afegir els camps: no peta ni els mostra
+        recurs = self.create_recurs()
+        for name in ('ambit', 'url_acces', 'referencia_rat', 'origen',
+                     'proveidor', 'supervisio_humana', 'data_darrera_auditoria',
+                     'data_propera_auditoria'):
+            recurs.__dict__.pop(name, None)
+        self.assertEqual(sorted(self.rows(recurs)), ['dades_personals', 'nivell_risc'])
+        self.view(recurs)()
+
+    def test_ordre_de_les_files_noves(self):
+        recurs = self.create_recurs(
+            ambit='recerca', url_acces='https://eina.upc.edu',
+            dades_personals='si', referencia_rat=u'RAT-1',
+            model_infraestructura=html(u'<p>m</p>'), origen='intern',
+            integracions=html(u'<p>i</p>'), supervisio_humana=html(u'<p>s</p>'),
+            avaluacio_riscos=html(u'<p>a</p>'),
+            data_darrera_auditoria=date(2026, 1, 1))
+        self.assertEqual(
+            [row['name'] for row in self.view(recurs).rows()],
+            ['ambit', 'url_acces', 'dades_personals', 'referencia_rat',
+             'model_infraestructura', 'origen', 'integracions',
+             'supervisio_humana', 'nivell_risc', 'avaluacio_riscos',
+             'data_darrera_auditoria'])
 
     def test_ordre_de_les_files(self):
         recurs = self.create_recurs(

@@ -671,31 +671,6 @@ header:has(> .leia-hero) {
   outline-offset: 2px;
 }
 
-/* line 669, ../scss/_leia.scss */
-.leia-manage-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 32px;
-  font-family: 'Roboto', sans-serif;
-  font-size: 14px;
-}
-/* line 677, ../scss/_leia.scss */
-.leia-manage-filters .form-check {
-  margin: 0;
-}
-/* line 681, ../scss/_leia.scss */
-.leia-manage-filters .leia-filter-state {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-/* line 686, ../scss/_leia.scss */
-.leia-manage-filters .leia-filter-state .form-label {
-  margin: 0;
-  white-space: nowrap;
-}
-
 /* line 694, ../scss/_leia.scss */
 .leia-pendents {
   font-family: 'Roboto', sans-serif;
